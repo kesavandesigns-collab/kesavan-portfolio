@@ -65,6 +65,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .icon-btn:hover{transform:rotate(25deg)}
 .icon-btn svg{width:18px;height:18px}
 .talk{display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 18px 0 16px;border-radius:999px;background:var(--accent);border:1px solid var(--accent);color:#fff;font-size:14px;font-weight:600;transition:filter .25s,transform .25s}
+.talk .cv-long{margin-right:-4px}
 .talk:hover{filter:brightness(1.12);transform:translateY(-1px)}
 .talk .dl-ic{width:18px;height:18px;flex:0 0 auto;color:#fff}
 .talk .dl-ic .dl-arrow{transition:transform .35s cubic-bezier(.7,0,.2,1)}
@@ -434,7 +435,7 @@ footer{margin-top:clamp(80px,10vw,140px);border-top:1px solid var(--line);paddin
   .nav-links a{padding:14px 18px;font-size:18px}
   .nav-links a::after{display:none}
   .nav .menu-btn{display:inline-flex}
-  .nav .talk{display:none}
+  .nav .talk{height:38px;padding:0 14px 0 12px;font-size:13.5px}
   .hero-body{grid-template-columns:1fr}
   .svc button{grid-template-columns:44px 1fr 40px}
   .svc .body-in{grid-template-columns:44px 1fr}
@@ -450,6 +451,7 @@ footer{margin-top:clamp(80px,10vw,140px);border-top:1px solid var(--line);paddin
   .form{grid-template-columns:1fr}
   .preview{display:none}
 }
+@media (max-width:480px){.nav .talk .cv-long{display:none}.nav .talk{padding:0 12px 0 10px;gap:6px}.nav-r{gap:6px}}
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
 }
@@ -471,7 +473,7 @@ footer{margin-top:clamp(80px,10vw,140px);border-top:1px solid var(--line);paddin
     </nav>
     <div class="nav-r">
       <button class="icon-btn" id="themeBtn" type="button" aria-label="Switch theme"></button>
-      <a href="Kesavan_Senathipathi.pdf" class="talk" id="cvBtn" download="Kesavan_Senathipathi.pdf" type="application/pdf"><svg class="dl-ic" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path opacity="0.6" d="M3 15C3 17.8284 3 19.2426 3.87868 20.1213C4.75736 21 6.17157 21 9 21H15C17.8284 21 19.2426 21 20.1213 20.1213C21 19.2426 21 17.8284 21 15" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path class="dl-arrow" d="M12 3V16M12 16L16 11.625M12 16L8 11.625" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Download CV</a>
+      <a href="Kesavan_Senathipathi.pdf" class="talk" id="cvBtn" aria-label="Download CV" download="Kesavan_Senathipathi.pdf" type="application/pdf"><svg class="dl-ic" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path opacity="0.6" d="M3 15C3 17.8284 3 19.2426 3.87868 20.1213C4.75736 21 6.17157 21 9 21H15C17.8284 21 19.2426 21 20.1213 20.1213C21 19.2426 21 17.8284 21 15" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path class="dl-arrow" d="M12 3V16M12 16L16 11.625M12 16L8 11.625" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="cv-long">Download</span><span>CV</span></a>
       <button class="btn sm menu-btn" id="menuBtn" aria-expanded="false" aria-controls="navLinks"><span class="roll"><span>Menu</span><span aria-hidden="true">Menu</span></span></button>
     </div>
   </div>
