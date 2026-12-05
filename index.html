@@ -819,9 +819,10 @@ if(!reduce) setInterval(()=>{topIdx=(topIdx+1)%cards.length;layout();},2200);
 
 /* --- case studies (open from the work list; each has its own #case-name link) --- */
 const TODO = t => `<span class="todo">${t}</span>`;
+CIMG.db_home_v2 = {src:"dunebloom-cover.webp",w:1600,h:1040};
 const cases = {
   dunebloom:{
-    name:"Dune Bloom", tile:["--t2",true], url:"https://dunebloom.ae", host:"dunebloom.ae", cover:"db_home",
+    name:"Dune Bloom", tile:["--t2",true], url:"https://dunebloom.ae", host:"dunebloom.ae", cover:"db_home_v2",
     tag:"A premium online flower and gifting store serving customers across the UAE.",
     meta:[["Role / services","UX/UI Design<br>Shopify Development"],["Industry","Flowers, Gifts & E-commerce"],["Platform","Shopify"],["Location & year","United Arab Emirates · 2026"]],
     overview:`<p class="lead">A premium online flower and gifting store serving customers across the UAE, designed and built for a seamless journey from product discovery to order placement.</p><p>The work combined an intuitive storefront with advanced shopping, delivery, pricing and checkout functionality: dynamic delivery options, transparent pricing, personalised recommendations and secure payment processing.</p>`,
