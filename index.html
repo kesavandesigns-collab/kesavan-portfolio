@@ -819,6 +819,12 @@ if(!reduce) setInterval(()=>{topIdx=(topIdx+1)%cards.length;layout();},2200);
 /* --- case studies (open from the work list; each has its own #case-name link) --- */
 const TODO = t => `<span class="todo">${t}</span>`;
 CIMG.db_home_v2 = {src:"dunebloom-cover.webp",w:4320,h:2808};
+CIMG.it_cover2 = {src:"infotech-cover.webp",w:2400,h:1600};
+CIMG.it_pair = {src:"infotech-pair.webp",w:2000,h:1727};
+CIMG.it_insights = {src:"infotech-insights.webp",w:1200,h:2025};
+CIMG.it_history = {src:"infotech-history.webp",w:1200,h:2025};
+CIMG.it_leave = {src:"infotech-leave.webp",w:1200,h:2025};
+CIMG.it_payslip = {src:"infotech-payslip.webp",w:1200,h:2025};
 const cases = {
   dunebloom:{
     name:"Dune Bloom", tile:["--t2",true], url:"https://dunebloom.ae", host:"dunebloom.ae", cover:"db_home_v2",
@@ -903,11 +909,12 @@ const cases = {
     stack:["Figma","User flow","Design system","Geist"]
   },
   infotech:{
-    name:"Info-Tech Attendance", tile:["--t1",false], url:"https://www.info-tech.com.sg/mobile-attendance-app", host:"info-tech.com.sg", cover:"it_cover", coverPlain:true, linkLabel:"See the app on info-tech.com.sg",
+    name:"Info-Tech Attendance", tile:["--t1",false], url:"https://www.info-tech.com.sg/mobile-attendance-app", host:"info-tech.com.sg", cover:"it_cover2", coverPlain:true, linkLabel:"See the app on info-tech.com.sg",
     tag:"An AI-powered biometric attendance and time-tracking app, designed from scratch for phones and tablets during my time at DigiSME Software.",
     meta:[["Role","UX/UI Designer<br>Product design from scratch"],["Company","DigiSME Software, Chennai · 2025"],["Product","Info-Tech mobile attendance app"],["Platform","iOS, Android & tablet kiosk"]],
     overview:`<p class="lead">A mobile attendance app that turns any smartphone or tablet into a secure clock-in point, verifying each employee with AI face recognition.</p><p>Built for small and large companies moving away from paper registers and dedicated fingerprint machines. Each clock-in records the time and location and syncs to Info-Tech’s cloud HR portal and payroll software, so managers see attendance in real time. As UX/UI Designer at DigiSME Software, I designed the app from the ground up: user flows, every screen, the design system and the app store visuals.</p>`,
-    galleryPhones:[["it_clock","Clock-in: one tap starts the face scan, with sync status always visible."],["it_register","Registration: find an employee and capture three face scans."],["it_settings","Settings: every admin action in a single grid."],["it_employees","Employee data: refresh or remove profiles in one place."]],
+    gallery1:[["it_pair","Face check-in and geofenced clock-in: scan, confirm you are inside the office geofence, then clock in or out with one tap.",true]],
+    galleryPhones:[["it_insights","Attendance insights: attendance rate by week, month or year, plus a status breakdown."],["it_history","Attendance history: monthly totals and every day's clock-in and clock-out at a glance."],["it_leave","Leave: balance ring, team calendar and who is on leave today."],["it_payslip","Payslip: month picker, net pay, six-month trend and salary breakdown."]],
     challenge:`<p class="lead">Attendance had to be quick for staff who clock in every day, trustworthy for the business, and manageable for admins, all without buying any hardware.</p><p><b style="color:var(--ink)">The approach:</b> a single focused action on the home screen, guided steps wherever accuracy matters (like face registration), and admin tools grouped away from the everyday flow, in a calm navy-and-amber interface taken from the Info-Tech brand.</p>`,
     scopeTitle:"What I designed",
     did:[
