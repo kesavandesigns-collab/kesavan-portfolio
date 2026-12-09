@@ -469,6 +469,12 @@ footer{margin-top:clamp(80px,10vw,140px);border-top:1px solid var(--line);paddin
 }
 </style>
 <script>(function(){try{var q=location.search;if(/[?&]notrack=1/.test(q))localStorage.setItem("kd-notrack","1");if(/[?&]notrack=0/.test(q))localStorage.removeItem("kd-notrack");if(localStorage.getItem("kd-notrack")==="1")return;}catch(e){}window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};var s=document.createElement("script");s.defer=true;s.src="/_vercel/insights/script.js";document.head.appendChild(s);})();</script>
+<script>
+/* project page addresses; old #case-… links (shared before) redirect to the new pages */
+window.PROJECT_PATHS = {"dunebloom":"dune-bloom","xchangepe":"xchangepe","infotech":"info-tech-attendance","fusionmybusiness":"fusion-my-business","kitlab":"kitlab-iot","mpe":"mpe-architecture","smartfoodsafe":"smartfoodsafe"};
+(function(){var m=location.hash.match(/^#case-([a-z]+)$/);if(m&&PROJECT_PATHS[m[1]])location.replace("/projects/"+PROJECT_PATHS[m[1]]);try{var t=sessionStorage.getItem("kd-theme");if(t)document.documentElement.dataset.theme=t}catch(e){}})();
+</script>
+<script src="/assets/ga4.js" async></script>
 </head>
 <body>
 
@@ -639,7 +645,6 @@ footer{margin-top:clamp(80px,10vw,140px);border-top:1px solid var(--line);paddin
   </div>
 </footer>
 
-<div class="case" id="case" role="dialog" aria-modal="true" aria-labelledby="caseTitle"></div>
 
 <div class="preview" id="preview" aria-hidden="true"></div>
 
@@ -655,7 +660,7 @@ const SUN = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-w
 const MOON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5z"/></svg>';
 const isDark = () => (document.documentElement.dataset.theme || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light")) === "dark";
 const paintTheme = () => { const d = isDark(); themeBtn.innerHTML = d ? MOON : SUN; themeBtn.setAttribute("aria-label", d ? "Switch to light mode" : "Switch to dark mode"); };
-themeBtn.addEventListener("click", () => { document.documentElement.dataset.theme = isDark() ? "light" : "dark"; paintTheme(); });
+themeBtn.addEventListener("click", () => { document.documentElement.dataset.theme = isDark() ? "light" : "dark"; try { sessionStorage.setItem("kd-theme", document.documentElement.dataset.theme); } catch (e) {} paintTheme(); });
 paintTheme();
 
 /* active pill follows the section you're reading */
@@ -770,9 +775,9 @@ document.getElementById("pwAll").textContent = String(pwTotal).padStart(2,"0");
 document.getElementById("pwTrack").insertAdjacentHTML("beforeend", work.map((w,i)=>{ const [slug,cat,tags]=pwMeta[i]; return `
   <article class="pw-panel">
     <div class="pw-top"><span><b>0${i+1}</b> / 0${pwTotal}</span><span>${cat}</span></div>
-    <a class="pw-media" href="#case-${slug}" aria-label="Open the ${w[0]} case study">${BANNERS[w[0]]?`<span data-banner="${w[0]}" class="pw-bg" style="background-image:url(${BANNERS[w[0]]})" aria-hidden="true"></span>`:""}<div class="pw-par"><img data-banner="${w[0]}" src="${BANNERS[w[0]]||(SHOTS[w[0]]||CIMG[pwMeta[i][3]]).src}" ${BANNERS[w[0]]?'class="pw-banner"':""} alt="${w[0]} ${BANNERS[w[0]]?"project banner":"website home page"}" width="1800" height="1196" loading="lazy"></div></a>
+    <a class="pw-media" href="/projects/${PROJECT_PATHS[slug]}" aria-label="Open the ${w[0]} case study">${BANNERS[w[0]]?`<span data-banner="${w[0]}" class="pw-bg" style="background-image:url(${BANNERS[w[0]]})" aria-hidden="true"></span>`:""}<div class="pw-par"><img data-banner="${w[0]}" src="${BANNERS[w[0]]||(SHOTS[w[0]]||CIMG[pwMeta[i][3]]).src}" ${BANNERS[w[0]]?'class="pw-banner"':""} alt="${w[0]} ${BANNERS[w[0]]?"project banner":"website home page"}" width="1800" height="1196" loading="lazy"></div></a>
     <div class="pw-bottom"><h3>${w[0]}</h3><div><p>${w[3]}</p><div class="pw-tags">${tags.map(t=>`<span>${t}</span>`).join("")}</div>
-      <div class="pw-acts"><a class="pw-btn" href="#case-${slug}"><span class="roll"><span>View details</span><span aria-hidden="true">View details</span></span></a>${w[1]?`<a class="pw-link" href="${w[1]}" target="_blank" rel="noopener">Visit site ↗</a>`:""}</div></div></div>
+      <div class="pw-acts"><a class="pw-btn" href="/projects/${PROJECT_PATHS[slug]}"><span class="roll"><span>View details</span><span aria-hidden="true">View details</span></span></a>${w[1]?`<a class="pw-link" href="${w[1]}" target="_blank" rel="noopener">Visit site ↗</a>`:""}</div></div></div>
   </article>`; }).join("") + `
   <article class="pw-panel pw-more">
     <div class="pw-top"><span>Archive</span><span>2017 – now</span></div>
@@ -1046,62 +1051,12 @@ const cases = {
     stack:["Figma","User flow","Design system","Geist"]
   }
 };
-const caseEl = document.getElementById("case");
-const caseOrder = Object.keys(cases);
-const X_ICON = '<svg viewBox="0 0 14 14" aria-hidden="true"><path d="M2 2l10 10M12 2 2 12" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>';
-function renderCase(slug){
-  const c = cases[slug], i = caseOrder.indexOf(slug), nx = caseOrder[(i+1)%caseOrder.length];
-  const fig = (g, cls="") => `<figure class="cs-fig ${g[2]?"wide":""} ${cls}"><img src="${CIMG[g[0]].src}" width="${CIMG[g[0]].w}" height="${CIMG[g[0]].h}" alt="${g[1] || c.name + " design"}" loading="lazy">${g[1]?`<figcaption>${g[1]}</figcaption>`:""}</figure>`;
-  const gallery = arr => arr ? `<div class="cs-gal${arr.every(g=>g[3]==="tall")?" tall-row":""}">${arr.map(g=>fig(g, g[3]||"")).join("")}</div>` : "";
-  const phones = arr => arr ? `<div class="cs-phones">${arr.map(g=>fig(g,"tall")).join("")}</div>` : "";
-  const cover = c.cover
-    ? (c.coverPlain ? `<figure class="cs-cover plain"><img src="${CIMG[c.cover].src}" width="${CIMG[c.cover].w}" height="${CIMG[c.cover].h}" alt="${c.name} website shown on a laptop"></figure>`
-                    : `<div class="case-shot"><div class="shot-bar"><i></i><i></i><i></i><span>${c.host}</span></div><img src="${CIMG[c.cover].src}" width="${CIMG[c.cover].w}" height="${CIMG[c.cover].h}" alt="${c.name} home page"></div>`)
-    : `<div class="case-shot"><div class="shot-bar"><i></i><i></i><i></i><span>${c.host}</span></div><img src="${SHOTS[c.name].src}" alt="${c.name} website home page" width="${SHOTS[c.name].w}" height="${SHOTS[c.name].h}"></div>`;
-  caseEl.innerHTML = `<div class="wrap">
-    <div class="case-bar"><span class="crumb">Case study 0${i+1} / 0${caseOrder.length}</span><a class="close-btn" href="#work">Close ${X_ICON}</a></div>
-    <header class="case-hero"><p class="eyebrow">Case study</p><h2 id="caseTitle">${c.name}</h2><p class="tag">${c.tag}</p>
-      <dl class="meta">${c.meta.map(m=>`<div><dt>${m[0]}</dt><dd>${m[1]}</dd></div>`).join("")}</dl></header>
-    ${cover}
-    <div class="block"><h3>Overview</h3><div class="body">${c.overview}</div></div>
-    ${gallery(c.gallery1)}${phones(c.galleryPhones)}
-    ${c.challenge ? `<div class="block"><h3>The challenge</h3><div class="body">${c.challenge}</div></div>` : ""}
-    ${c.approach ? `<div class="block"><h3>Overall approach</h3><div class="body"><ol class="flow-strip">${c.approach.map(x=>`<li>${x}</li>`).join("")}</ol>${c.approachNote||""}</div></div>` : ""}
-    ${c.problems ? `<div class="block"><h3>${c.problemTitle||"The problem"}</h3><div class="probs">${c.problems.map(p=>`<div><b>${p[0]}</b><p>${p[1]}</p></div>`).join("")}</div></div>` : ""}
-    ${c.journey ? `<div class="block"><h3>${c.journeyTitle||"UX flow"}</h3><div class="body">${c.journeyNote||""}</div></div><div class="journey" tabindex="0" aria-label="${c.name} screen flow, scroll sideways">${c.journey.map((j,k)=>`<figure class="j-step"><span class="j-n">${String(k+1).padStart(2,"0")}${k<c.journey.length-1?" →":""}</span><img src="${CIMG[j[0]].src}" width="${CIMG[j[0]].w}" height="${CIMG[j[0]].h}" alt="${j[1]} screen" loading="lazy"><figcaption><b>${j[1]}</b>${j[2]}</figcaption></figure>`).join("")}</div>` : ""}
-    <div class="block"><h3>${c.scopeTitle || "What I did"}</h3><ol class="did">${c.did.map((d,k)=>`<li${d[2]?` class="acc${k===0?" open":""}"`:""}><div>${d[2]?`<button type="button" class="acc-h" aria-expanded="${k===0}"><b>${d[0]}</b><span class="acc-i" aria-hidden="true"></span></button><div class="acc-b"><div><ul>${d[2].map(x=>`<li>${x}</li>`).join("")}</ul></div></div>`:`<b>${d[0]}</b><p>${d[1]}</p>`}</div></li>`).join("")}</ol></div>
-    ${gallery(c.gallery2)}
-    ${c.screens ? `<div class="block"><h3>${c.screensTitle||"Screens"}</h3><div class="body">${c.screensNote||""}</div></div><div class="cs-screens">${c.screens.map(x=>`<figure class="cs-screen"><div class="case-shot scr"><div class="shot-bar"><i></i><i></i><i></i><span>${c.host} · ${x[3]}</span></div><div class="scr-view" tabindex="0" aria-label="${x[3]} page, scroll to see all of it"><img src="${x[0]}" width="${x[1]}" height="${x[2]}" alt="${c.name} ${x[3]} page design" loading="lazy"></div></div><figcaption><b>${x[3]}</b>${x[4]}<a href="${x[0]}" target="_blank" rel="noopener">Open full page ↗</a></figcaption></figure>`).join("")}</div>` : ""}
-    <div class="block"><h3>Outcome</h3><div class="body">${c.outcome}${c.outChips?`<div class="chips" style="margin-top:20px">${c.outChips.map(x=>`<span>${x}</span>`).join("")}</div>`:""}</div></div>
-    <div class="block"><h3>Tools</h3><div class="chips">${c.stack.map(s=>`<span>${s}</span>`).join("")}</div></div>
-    ${c.url ? `<div class="block"><h3>Live site</h3><div style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn solid" href="${c.url}" target="_blank" rel="noopener"><span class="roll"><span>${c.linkLabel||"Visit "+c.host} ↗</span><span aria-hidden="true">${c.linkLabel||"Visit "+c.host} ↗</span></span></a>${c.extra?`<a class="btn" href="${c.extra[1]}" target="_blank" rel="noopener"><span class="roll"><span>${c.extra[0]} ↗</span><span aria-hidden="true">${c.extra[0]} ↗</span></span></a>`:""}</div></div>` : ""}
-    <a class="next" href="#case-${nx}"><small>Next case study</small><strong>${cases[nx].name} →</strong></a>
-  </div>`;
-  caseEl.querySelectorAll(".acc-h").forEach(b => b.addEventListener("click", () => { const li = b.closest(".acc"); const o = li.classList.toggle("open"); b.setAttribute("aria-expanded", o); }));
-}
-function routeCase(){
-  const m = location.hash.slice(1).match(/^case-([a-z]+)$/);
-  if (m && cases[m[1]]) {
-    renderCase(m[1]);
-    caseEl.scrollTop = 0;
-    document.documentElement.style.overflow = "hidden";
-    requestAnimationFrame(()=>caseEl.classList.add("open"));
-    setTimeout(()=>caseEl.querySelector(".close-btn").focus({preventScroll:true}), 80);
-    if (window.gsap && !matchMedia("(prefers-reduced-motion: reduce)").matches)
-      gsap.from(caseEl.querySelectorAll(".case-hero > *, .case-shot"),{y:40,opacity:0,duration:1,stagger:.08,ease:"expo.out",delay:.35});
-  } else if (caseEl.classList.contains("open")) {
-    caseEl.classList.remove("open");
-    document.documentElement.style.overflow = "";
-  }
-}
-addEventListener("hashchange", routeCase);
-addEventListener("keydown", e => { if (e.key === "Escape" && caseEl.classList.contains("open")) location.hash = "work"; });
-routeCase();
+/* Case studies now open as their own pages at /projects/<name> (see /projects/*.html). The old popup code was removed. */
 
 /* --- in-page links: smooth scroll in JS (CSS smooth scrolling fights the pinned Work section) --- */
 document.addEventListener("click", e => {
   const a = e.target.closest('a[href^="#"]');
-  if (!a || document.getElementById("case").classList.contains("open")) return;
+  if (!a) return;
   const id = a.getAttribute("href").slice(1);
   if (!id || id.startsWith("case-")) return;
   const el = document.getElementById(id); if (!el) return;
@@ -1197,7 +1152,7 @@ if(window.gsap && !reduce){
   });
   // measure everything again in page order so effects below the pinned Work section start at the right point
   ScrollTrigger.sort(); ScrollTrigger.refresh();
-  addEventListener("load", () => ScrollTrigger.refresh());
+  addEventListener("load", () => { ScrollTrigger.refresh(); const h = location.hash.slice(1), el = h && document.getElementById(h); if (el) scrollTo({top: Math.max(0, el.getBoundingClientRect().top + scrollY - (h === "work" ? -parseFloat(getComputedStyle(el).paddingTop) : 80))}); });
   if (document.fonts) document.fonts.ready.then(() => ScrollTrigger.refresh());
 
   // cursor-follow preview on the work list
