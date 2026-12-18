@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Orbit prototype · Robotics &amp; IoT concept · Kesavan S</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F3F4F6;--surf:#FFFFFF;--ink:#0E1116;--muted:#5B6270;--line:#E4E6EB;--soft:#EEF0FF;--accent:#2F3CFF;--ok:#12A150;--warn:#D97706;--bad:#E5484D;--okbg:#E7F6EE;--warnbg:#FDF3E2;--badbg:#FDECEC;--r:14px}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{font-family:"Archivo",system-ui,sans-serif;background:var(--bg);color:var(--ink);font-size:14px;line-height:1.45;-webkit-font-smoothing:antialiased}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:6px}
+.app{display:grid;grid-template-columns:232px 1fr;height:100vh;min-height:640px}
+/* sidebar */
+.side{background:#0E1116;color:#C9CDD6;padding:20px 14px;display:flex;flex-direction:column;gap:22px}
+.brand{display:flex;align-items:center;gap:10px;color:#fff;font-weight:800;font-size:19px;letter-spacing:-.02em;padding:0 8px}
+.brand i{width:26px;height:26px;border-radius:50%;border:5px solid var(--accent);box-shadow:inset 0 0 0 3px #0E1116;background:#fff}
+.site{background:#1A1E26;border-radius:12px;padding:10px 12px;font-size:12px;color:#9AA1AE}
+.site b{display:block;color:#fff;font-size:13px;margin-bottom:2px}
+.nav{display:flex;flex-direction:column;gap:2px}
+.nav button{all:unset;cursor:pointer;display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:10px;font-size:14px;font-weight:500}
+.nav button:hover{background:#1A1E26;color:#fff}
+.nav button.on{background:#fff;color:#0E1116}
+.nav button:focus-visible{outline:2px solid var(--accent)}
+.nav svg{width:18px;height:18px;flex:0 0 auto}
+.nav .ct{margin-left:auto;background:var(--bad);color:#fff;font-size:11px;font-weight:700;border-radius:999px;padding:1px 7px}
+.side .foot{margin-top:auto;font-size:12px;color:#7D8492;padding:0 8px}
+.side .foot b{color:#C9CDD6;font-weight:600}
+/* main */
+.main{display:flex;flex-direction:column;min-width:0;overflow:hidden}
+.top{display:flex;align-items:center;gap:14px;padding:14px 28px;background:var(--surf);border-bottom:1px solid var(--line)}
+.top h1{font-size:20px;letter-spacing:-.02em;font-weight:700}
+.top .sub{color:var(--muted);font-size:13px}
+.live{display:inline-flex;align-items:center;gap:7px;font-size:12px;font-weight:600;color:var(--ok);background:var(--okbg);border-radius:999px;padding:5px 11px;margin-left:8px}
+.live i{width:7px;height:7px;border-radius:50%;background:var(--ok);animation:pulse 1.6s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(18,161,80,.55)}70%{box-shadow:0 0 0 7px rgba(18,161,80,0)}100%{box-shadow:0 0 0 0 rgba(18,161,80,0)}}
+.search{margin-left:auto;display:flex;align-items:center;gap:8px;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:8px 12px;width:260px;color:var(--muted)}
+.search input{border:0;background:transparent;outline:0;width:100%}
+.ib{width:38px;height:38px;border-radius:10px;border:1px solid var(--line);background:var(--surf);display:grid;place-items:center;position:relative}
+.ib svg{width:18px;height:18px}
+.ib .dot{position:absolute;top:7px;right:8px;width:8px;height:8px;border-radius:50%;background:var(--bad);border:2px solid #fff}
+.me{display:flex;align-items:center;gap:10px;font-size:13px}
+.me span{width:36px;height:36px;border-radius:50%;background:var(--accent);color:#fff;display:grid;place-items:center;font-weight:700}
+.me small{display:block;color:var(--muted);font-size:12px}
+.view{flex:1;overflow:auto;padding:24px 28px 32px}
+.hide{display:none!important}
+/* cards */
+.grid{display:grid;gap:16px}
+.card{background:var(--surf);border:1px solid var(--line);border-radius:var(--r);padding:18px}
+.card h3{font-size:15px;font-weight:700;letter-spacing:-.01em;display:flex;align-items:center;gap:8px}
+.card h3 .r{margin-left:auto;font-size:12px;font-weight:500;color:var(--muted)}
+.kpis{grid-template-columns:repeat(4,1fr)}
+.kpi small{color:var(--muted);font-size:12px;display:block}
+.kpi b{display:block;font-size:30px;font-weight:600;letter-spacing:-.03em;margin-top:6px}
+.kpi b em{font-style:normal;color:var(--muted);font-size:18px;font-weight:500}
+.kpi .d{font-size:12px;margin-top:4px;color:var(--muted)}
+.kpi .d.up{color:var(--ok)}.kpi .d.dn{color:var(--bad)}
+.chip{display:inline-flex;align-items:center;gap:6px;border-radius:999px;padding:3px 10px;font-size:12px;font-weight:600;white-space:nowrap}
+.chip i{width:6px;height:6px;border-radius:50%;background:currentColor}
+.ok{background:var(--okbg);color:var(--ok)}.warn{background:var(--warnbg);color:var(--warn)}.bad{background:var(--badbg);color:var(--bad)}.idle{background:#EEF0F3;color:var(--muted)}.acc{background:var(--soft);color:var(--accent)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:38px;padding:0 16px;border-radius:10px;border:1px solid var(--line);background:var(--surf);font-weight:600;font-size:13px}
+.btn:hover{border-color:#C9CDD6}
+.btn.pri{background:var(--accent);border-color:var(--accent);color:#fff}
+.btn.pri:hover{filter:brightness(1.08)}
+.btn.danger{background:var(--bad);border-color:var(--bad);color:#fff}
+.btn svg{width:16px;height:16px}
+.bar{height:6px;border-radius:999px;background:#EEF0F3;overflow:hidden}
+.bar i{display:block;height:100%;border-radius:999px;background:var(--ok);transition:width .6s}
+/* overview */
+.ov{grid-template-columns:1.6fr 1fr;align-items:start}
+.map{position:relative;margin-top:14px;border-radius:12px;background:#F7F8FA;border:1px solid var(--line);aspect-ratio:16/9;overflow:hidden}
+.map svg{width:100%;height:100%;display:block}
+.zone{fill:#fff;stroke:#D7DAE0;stroke-width:1.5}
+.zl{font-size:13px;font-weight:600;fill:#5B6270}
+.zc{font-size:11px;fill:#8A909C}
+.rb{cursor:pointer}
+.rb circle.halo{fill:rgba(47,60,255,.14)}
+.rb circle.core{fill:var(--accent);stroke:#fff;stroke-width:3}
+.rb.warnr circle.core{fill:var(--warn)}.rb.warnr circle.halo{fill:rgba(217,119,6,.16)}
+.rb.dock circle.core{fill:#8A909C}.rb.dock circle.halo{fill:rgba(138,144,156,.14)}
+.rb text{font-size:11px;font-weight:700;fill:#0E1116}
+.dev rect{fill:#0E1116}.dev.off rect{fill:#C9CDD6}
+.legend{display:flex;gap:16px;margin-top:10px;font-size:12px;color:var(--muted)}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.legend i{width:9px;height:9px;border-radius:50%;background:var(--accent)}
+table{width:100%;border-collapse:collapse}
+th{font-size:12px;font-weight:600;color:var(--muted);text-align:left;padding:10px 8px;border-bottom:1px solid var(--line)}
+td{padding:11px 8px;border-bottom:1px solid var(--line);vertical-align:middle}
+tr:last-child td{border-bottom:0}
+tbody tr{cursor:pointer}
+tbody tr:hover td{background:#FAFAFB}
+.rn{display:flex;align-items:center;gap:10px;font-weight:600}
+.rn img{width:30px;height:30px;object-fit:cover;object-position:50% 4%;border-radius:8px;background:#EEF0F3}
+.bt{display:flex;align-items:center;gap:8px;min-width:110px}
+.bt .bar{flex:1}
+.feed{list-style:none;margin-top:10px;display:flex;flex-direction:column}
+.feed li{display:grid;grid-template-columns:44px 1fr;gap:10px;padding:10px 0;border-bottom:1px solid var(--line);font-size:13px}
+.feed li:last-child{border-bottom:0}
+.feed time{color:var(--muted);font-size:12px;font-variant-numeric:tabular-nums}
+.feed b{font-weight:600}
+.feed li.new{animation:fin .5s ease}
+@keyframes fin{from{background:var(--soft)}to{background:transparent}}
+.env{grid-template-columns:repeat(3,1fr);gap:10px;margin-top:12px}
+.env div{background:#F7F8FA;border-radius:10px;padding:10px 12px}
+.env small{color:var(--muted);font-size:11px}
+.env b{display:block;font-size:18px;font-weight:600}
+/* robot detail */
+.rd{grid-template-columns:360px 1fr;align-items:start}
+.stage{position:relative;height:470px;background:linear-gradient(#F7F8FA,#EEF0F4);border-radius:12px;margin-top:12px;overflow:hidden}
+.stage img{position:absolute;left:50%;bottom:16px;height:430px;transform:translateX(-50%);transition:opacity .3s}
+.seg{display:inline-flex;background:#EEF0F3;border-radius:10px;padding:3px;gap:2px}
+.seg button{border:0;background:transparent;border-radius:8px;padding:6px 12px;font-size:12px;font-weight:600;color:var(--muted)}
+.seg button.on{background:#fff;color:var(--ink);box-shadow:0 1px 2px rgba(0,0,0,.08)}
+.vit{grid-template-columns:repeat(4,1fr)}
+.vit .card small{color:var(--muted);font-size:12px}
+.vit .card b{display:block;font-size:24px;font-weight:600;letter-spacing:-.02em;margin:4px 0 8px}
+.task-now{display:flex;gap:16px;align-items:center;margin-top:12px}
+.task-now .ic{width:48px;height:48px;border-radius:12px;background:var(--soft);color:var(--accent);display:grid;place-items:center}
+.task-now .ic svg{width:22px;height:22px}
+.queue{list-style:none;margin-top:14px;border-top:1px solid var(--line)}
+.queue li{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--line);font-size:13px}
+.queue li time{color:var(--muted);width:52px;font-variant-numeric:tabular-nums}
+.ctrls{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.say{display:flex;gap:8px;margin-top:12px}
+.say input{flex:1;border:1px solid var(--line);border-radius:10px;padding:0 12px;height:38px;background:#fff}
+.spark{width:100%;height:70px;margin-top:8px}
+/* tasks */
+.tl{position:relative;margin-top:14px}
+.tl-h{display:grid;grid-template-columns:150px repeat(10,1fr);font-size:12px;color:var(--muted);border-bottom:1px solid var(--line);padding-bottom:8px}
+.tl-r{display:grid;grid-template-columns:150px 1fr;align-items:center;border-bottom:1px solid var(--line);height:58px}
+.tl-r .lane{position:relative;height:100%}
+.blk{position:absolute;top:11px;height:36px;border-radius:9px;padding:0 8px;display:flex;align-items:center;font-size:12px;font-weight:600;white-space:nowrap;overflow:hidden;border:0;text-align:left}
+.blk.g{background:var(--soft);color:var(--accent)}.blk.c{background:#EEF0F3;color:var(--muted)}.blk.p{background:var(--okbg);color:var(--ok)}.blk.d{background:var(--warnbg);color:var(--warn)}
+.blk.newb{outline:2px solid var(--accent)}
+.now{position:absolute;top:0;bottom:0;width:2px;background:var(--bad);pointer-events:none}
+.now::before{content:"Now";position:absolute;top:-22px;left:-14px;font-size:11px;font-weight:700;color:var(--bad)}
+.tk{grid-template-columns:1fr 340px;align-items:start}
+.form{display:flex;flex-direction:column;gap:12px;margin-top:12px}
+.form label{display:flex;flex-direction:column;gap:6px;font-size:12px;color:var(--muted);font-weight:500}
+.form select,.form input{height:40px;border:1px solid var(--line);border-radius:10px;padding:0 10px;background:#fff;color:var(--ink);font-size:14px}
+.rec{background:var(--soft);border-radius:10px;padding:10px 12px;font-size:13px;color:var(--ink)}
+.rec b{color:var(--accent)}
+/* devices */
+.tabs{display:flex;gap:6px;flex-wrap:wrap}
+.tabs button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:7px 14px;font-size:13px;font-weight:600}
+.tabs button.on{background:var(--ink);border-color:var(--ink);color:#fff}
+.devs{grid-template-columns:repeat(3,1fr);margin-top:16px}
+.dv .hd{display:flex;align-items:center;gap:10px}
+.dv .ic{width:38px;height:38px;border-radius:10px;background:#F3F4F6;display:grid;place-items:center}
+.dv .ic svg{width:19px;height:19px}
+.dv.onn .ic{background:var(--soft);color:var(--accent)}
+.dv h4{font-size:14px;font-weight:700}
+.dv .z{font-size:12px;color:var(--muted)}
+.dv .val{font-size:26px;font-weight:600;letter-spacing:-.02em;margin-top:14px}
+.dv .val small{font-size:13px;color:var(--muted);font-weight:500}
+.sw{margin-left:auto;width:42px;height:24px;border-radius:999px;background:#D7DAE0;border:0;position:relative;transition:background .2s;flex:0 0 auto}
+.sw::after{content:"";position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:#fff;transition:transform .2s;box-shadow:0 1px 2px rgba(0,0,0,.2)}
+.sw[aria-checked="true"]{background:var(--accent)}
+.sw[aria-checked="true"]::after{transform:translateX(18px)}
+input[type=range]{width:100%;accent-color:var(--accent);margin-top:14px}
+.dv .meta{display:flex;justify-content:space-between;font-size:12px;color:var(--muted);margin-top:6px}
+/* automations */
+.au{grid-template-columns:1fr 380px;align-items:start}
+.rule{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:center;padding:14px 0;border-bottom:1px solid var(--line)}
+.rule:last-child{border-bottom:0}
+.rule p{font-size:14px}
+.rule p span{display:inline-block;background:#F3F4F6;border-radius:6px;padding:1px 8px;margin:2px 0;font-weight:600}
+.rule p span.t{background:var(--soft);color:var(--accent)}
+.rule small{color:var(--muted);font-size:12px}
+.if{display:flex;flex-direction:column;gap:10px;margin-top:12px}
+.if .lbl{font-size:11px;font-weight:700;letter-spacing:.08em;color:var(--muted)}
+.if .row{display:flex;gap:8px}
+.if select,.if input{flex:1;height:38px;border:1px solid var(--line);border-radius:10px;padding:0 10px;background:#fff;min-width:0}
+/* modal + toast */
+.scrim{position:fixed;inset:0;background:rgba(14,17,22,.45);display:grid;place-items:center;z-index:20}
+.modal{background:#fff;border-radius:16px;padding:24px;width:400px}
+.modal h3{font-size:18px}
+.modal p{color:var(--muted);margin:8px 0 18px}
+.modal .ac{display:flex;gap:8px;justify-content:flex-end}
+.toast{position:fixed;right:24px;bottom:24px;background:#0E1116;color:#fff;border-radius:12px;padding:12px 16px;font-size:13px;z-index:30;display:flex;gap:10px;align-items:center;box-shadow:0 12px 30px rgba(0,0,0,.2)}
+.toast i{width:8px;height:8px;border-radius:50%;background:#4ADE80}
+/* wireframe mode for case-study shots */
+.wire *{font-family:"Archivo",sans-serif!important;color:#6B6B6B!important;box-shadow:none!important;animation:none!important}
+.wire body,.wire .main,.wire .view{background:#F5F5F2!important}
+.wire .side{background:#E7E7E2!important}
+.wire .nav button.on{background:#CFCFC8!important}
+.wire .card,.wire .top,.wire .site,.wire .modal{background:#fff!important;border:1.5px solid #9A9A94!important}
+.wire .chip,.wire .btn,.wire .blk,.wire .live,.wire .ct,.wire .me span,.wire .env div,.wire .rec,.wire .tabs button,.wire .seg,.wire .task-now .ic,.wire .dv .ic{background:#E7E7E2!important;border-color:#9A9A94!important}
+.wire .bar i,.wire .sw,.wire .live i,.wire .chip i{background:#B5B5AE!important}
+.wire img,.wire .spark{visibility:hidden}
+.wire [style*="background:var(--"]{background:#EFEFEA!important}.wire .legend i{background:#9A9A94!important}.wire .zone{fill:#fff!important;stroke:#9A9A94!important}.wire .rb circle,.wire .dev rect{fill:#B5B5AE!important;stroke:#fff}.wire .zl,.wire .zc,.wire .rb text{fill:#6B6B6B!important}.wire .map{background:#F7F7F3!important}
+.wire .stage{background:repeating-linear-gradient(45deg,#EFEFEA 0 10px,#F7F7F3 10px 20px)!important;border:1.5px dashed #9A9A94!important}
+.wire .rn img{visibility:visible;opacity:0}
+.wire .brand i{border-color:#9A9A94!important;background:#E7E7E2!important}
+.wire .now{background:#9A9A94!important}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="app">
+  <aside class="side">
+    <div class="brand"><i aria-hidden="true"></i>Orbit</div>
+    <div class="site"><b>Innovation Hall</b>Concept venue · 6 robots · 42 devices</div>
+    <nav class="nav" aria-label="Main">
+      <button data-v="overview" class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg>Overview</button>
+      <button data-v="robot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="8" width="14" height="11" rx="3"/><path d="M12 4v4M9 13h.01M15 13h.01M9 22v-3M15 22v-3"/></svg>Robots</button>
+      <button data-v="tasks"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6h11M9 12h11M9 18h11M4 6l1 1 2-2M4 12l1 1 2-2M4 18l1 1 2-2"/></svg>Tasks</button>
+      <button data-v="devices"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v3M12 18v3M3 12h3M18 12h3"/><circle cx="12" cy="12" r="5"/></svg>Devices</button>
+      <button data-v="auto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg>Automations</button>
+      <button data-v="overview" data-alerts><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0zM12 9v4M12 17h.01"/></svg>Alerts<span class="ct" id="alertCt">2</span></button>
+    </nav>
+    <div class="foot"><b>Concept prototype</b><br>Orbit · Robotics &amp; IoT exploration by Kesavan S. Data is simulated.</div>
+  </aside>
+
+  <div class="main">
+    <header class="top">
+      <div><h1 id="title">Overview</h1><div class="sub" id="sub">Live state of robots and connected devices</div></div>
+      <span class="live"><i></i>Live</span>
+      <label class="search"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input placeholder="Search robots, devices, tasks" aria-label="Search"></label>
+      <button class="ib" aria-label="Notifications"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 8a6 6 0 1 1 12 0c0 7 3 9 3 9H3s3-2 3-9M10 21h4"/></svg><span class="dot"></span></button>
+      <div class="me"><span>AR</span><div>Aisha R.<small>Operations lead</small></div></div>
+    </header>
+
+    <!-- OVERVIEW -->
+    <section class="view" id="v-overview">
+      <div class="grid kpis">
+        <div class="card kpi"><small>Robots online</small><b><span id="kOnline">5</span><em> / 6</em></b><div class="d">1 charging at Dock B</div></div>
+        <div class="card kpi"><small>Active tasks</small><b id="kTasks">7</b><div class="d up">3 completed this hour</div></div>
+        <div class="card kpi"><small>Visitors in venue</small><b id="kVis">312</b><div class="d up" id="kVisD">+18 in last 10 min</div></div>
+        <div class="card kpi"><small>Open alerts</small><b id="kAl">2</b><div class="d dn">1 needs action</div></div>
+      </div>
+      <div class="grid ov" style="margin-top:16px">
+        <div class="card">
+          <h3>Live floor map <span class="r">Tap a robot to open it</span></h3>
+          <div class="map">
+            <svg viewBox="0 0 800 450" role="img" aria-label="Floor map with robot positions and devices">
+              <rect class="zone" x="20" y="20" width="360" height="240" rx="10"/><text class="zl" x="36" y="46">Hall A · Demos</text><text class="zc" x="36" y="64" id="occA">Occupancy 84%</text>
+              <rect class="zone" x="400" y="20" width="380" height="240" rx="10"/><text class="zl" x="416" y="46">Hall B · Talks</text><text class="zc" x="416" y="64">Occupancy 52%</text>
+              <rect class="zone" x="20" y="280" width="260" height="150" rx="10"/><text class="zl" x="36" y="306">Lobby</text><text class="zc" x="36" y="324">Entry gates</text>
+              <rect class="zone" x="300" y="280" width="260" height="150" rx="10"/><text class="zl" x="316" y="306">Lab</text><text class="zc" x="316" y="324">Hands-on area</text>
+              <rect class="zone" x="580" y="280" width="200" height="150" rx="10"/><text class="zl" x="596" y="306">Charging bay</text><text class="zc" x="596" y="324">Docks A–C</text>
+              <g class="dev"><rect x="340" y="40" width="10" height="10" rx="2"/></g><g class="dev"><rect x="740" y="40" width="10" height="10" rx="2"/></g><g class="dev"><rect x="60" y="400" width="10" height="10" rx="2"/></g><g class="dev"><rect x="100" y="400" width="10" height="10" rx="2"/></g><g class="dev off"><rect x="520" y="400" width="10" height="10" rx="2"/></g><g class="dev"><rect x="600" y="400" width="10" height="10" rx="2"/></g><g class="dev"><rect x="660" y="400" width="10" height="10" rx="2"/></g><g class="dev"><rect x="720" y="400" width="10" height="10" rx="2"/></g>
+              <g id="robotsLayer"></g>
+            </svg>
+          </div>
+          <div class="legend"><span><i></i>Working</span><span><i style="background:var(--warn)"></i>Needs attention</span><span><i style="background:#8A909C"></i>Docked</span><span><i style="background:#0E1116;border-radius:2px"></i>IoT device</span></div>
+        </div>
+        <div class="grid">
+          <div class="card">
+            <h3>Alerts <span class="r" id="alWhen">Live</span></h3>
+            <div id="alerts" style="margin-top:10px;display:flex;flex-direction:column;gap:8px"></div>
+          </div>
+          <div class="card">
+            <h3>Live activity</h3>
+            <ul class="feed" id="feed"></ul>
+          </div>
+        </div>
+      </div>
+      <div class="grid" style="grid-template-columns:1.6fr 1fr;margin-top:16px;align-items:start">
+        <div class="card">
+          <h3>Fleet <span class="r">6 robots · K-7 series</span></h3>
+          <table style="margin-top:6px"><thead><tr><th>Robot</th><th>Zone</th><th>Current task</th><th>Battery</th><th>Status</th></tr></thead><tbody id="fleet"></tbody></table>
+        </div>
+        <div class="card">
+          <h3>Environment <span class="r">IoT sensors</span></h3>
+          <div class="grid env"><div><small>Temperature</small><b id="eT">22.4°C</b></div><div><small>Humidity</small><b>46%</b></div><div><small>CO₂</small><b id="eC">780 ppm</b></div></div>
+          <svg class="spark" viewBox="0 0 300 70" preserveAspectRatio="none" aria-hidden="true"><polyline id="sp" fill="none" stroke="#2F3CFF" stroke-width="2"/></svg>
+          <div style="font-size:12px;color:var(--muted)">Visitor count, last 60 minutes</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ROBOT DETAIL -->
+    <section class="view hide" id="v-robot">
+      <div class="grid rd">
+        <div class="card">
+          <h3><span id="rdName">K-7 · Nova</span><span class="chip ok" id="rdChip"><i></i>Working</span></h3>
+          <div class="stage" id="stage">
+            <img id="imF" src="/robo-front.webp" alt="K-7 robot, front view">
+            <img id="imS" src="/robo-side.webp" alt="" style="opacity:0">
+            <img id="imB" src="/robo-back.webp" alt="" style="opacity:0">
+          </div>
+          <div style="display:flex;justify-content:center;margin-top:12px"><div class="seg" role="group" aria-label="View angle"><button class="on" data-a="F">Front</button><button data-a="S">Side</button><button data-a="B">Back</button></div></div>
+        </div>
+        <div class="grid">
+          <div class="grid vit">
+            <div class="card"><small>Battery</small><b id="vB">72%</b><div class="bar"><i id="vBb" style="width:72%"></i></div><div style="font-size:12px;color:var(--muted);margin-top:8px" id="vBt">≈ 1 h 25 min left</div></div>
+            <div class="card"><small>Core temperature</small><b id="vT">41°C</b><div class="bar"><i style="width:48%;background:var(--accent)"></i></div><div style="font-size:12px;color:var(--muted);margin-top:8px">Normal · limit 65°C</div></div>
+            <div class="card"><small>Connection</small><b>Strong</b><div class="bar"><i style="width:86%;background:var(--accent)"></i></div><div style="font-size:12px;color:var(--muted);margin-top:8px">Wi-Fi 6 · 18 ms</div></div>
+            <div class="card"><small>Joint load</small><b>Low</b><div class="bar"><i style="width:28%;background:var(--accent)"></i></div><div style="font-size:12px;color:var(--muted);margin-top:8px">Peak 46 N·m today</div></div>
+          </div>
+          <div class="card">
+            <h3>Current task <span class="r" id="tProg">62% done</span></h3>
+            <div class="task-now"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="9" cy="7" r="3"/><path d="M3 21v-1a6 6 0 0 1 12 0v1M16 3.5a3 3 0 0 1 0 6M21 21v-1a6 6 0 0 0-4-5.7"/></svg></div><div style="flex:1"><b style="font-size:16px">Greet visitors at Hall A entrance</b><div style="color:var(--muted);font-size:13px">Started 10:40 · 27 visitors greeted · ends 11:30</div><div class="bar" style="margin-top:8px"><i id="tBar" style="width:62%;background:var(--accent)"></i></div></div></div>
+            <ul class="queue"><li><time>11:30</time><b>Guide tour group</b> · Hall A → Lab<span class="chip idle" style="margin-left:auto">Queued</span></li><li><time>12:15</time><b>Return to Dock A</b> · charge to 90%<span class="chip idle" style="margin-left:auto">Auto</span></li><li><time>13:00</time><b>Product demo loop</b> · Hall B stage<span class="chip idle" style="margin-left:auto">Queued</span></li></ul>
+          </div>
+          <div class="card">
+            <h3>Controls <span class="r">Actions are logged</span></h3>
+            <div class="ctrls"><button class="btn" id="bPause"><svg viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg><span>Pause task</span></button><button class="btn" id="bDock"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 12 12 4l9 8M5 10v10h14V10"/></svg>Send to dock</button><button class="btn" id="bLocate"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="10" r="3"/><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/></svg>Show on map</button><button class="btn danger" id="bStop" style="margin-left:auto">Emergency stop</button></div>
+            <div class="say"><input id="sayIn" placeholder="Type a message for Nova to say…" aria-label="Message for the robot to say"><button class="btn pri" id="bSay">Speak</button></div>
+          </div>
+          <div class="card">
+            <h3>Today <span class="r">Since 09:00</span></h3>
+            <div class="grid env" style="grid-template-columns:repeat(4,1fr)"><div><small>Visitors greeted</small><b>148</b></div><div><small>Tasks completed</small><b>9</b></div><div><small>Distance walked</small><b>3.2 km</b></div><div><small>Uptime</small><b>99.4%</b></div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TASKS -->
+    <section class="view hide" id="v-tasks">
+      <div class="grid tk">
+        <div class="card">
+          <h3>Today's schedule <span class="r">Tap a block for details</span></h3>
+          <div class="tl" id="tl">
+            <div class="tl-h"><span>Robot</span><span>09</span><span>10</span><span>11</span><span>12</span><span>13</span><span>14</span><span>15</span><span>16</span><span>17</span><span>18</span></div>
+            <div id="lanes"></div>
+          </div>
+          <div class="legend" style="margin-top:14px"><span><i style="background:var(--accent);border-radius:3px"></i>Greet / guide</span><span><i style="background:var(--ok);border-radius:3px"></i>Patrol</span><span><i style="background:var(--warn);border-radius:3px"></i>Deliver</span><span><i style="background:#8A909C;border-radius:3px"></i>Charge</span></div>
+          <h3 style="margin-top:26px">Staff requests <span class="r" id="reqCt">3 waiting</span></h3>
+          <div id="reqs" style="margin-top:6px"></div>
+        </div>
+        <div class="card">
+          <h3>New task</h3>
+          <div class="form">
+            <label>Task type<select id="fType"><option value="g">Greet visitors</option><option value="g">Guide a tour</option><option value="d">Deliver item</option><option value="p">Patrol zone</option></select></label>
+            <label>Zone<select id="fZone"><option>Hall A</option><option>Hall B</option><option>Lobby</option><option>Lab</option></select></label>
+            <div style="display:flex;gap:8px"><label style="flex:1">Start<select id="fStart"><option value="14">14:00</option><option value="15">15:00</option><option value="16">16:00</option></select></label><label style="flex:1">Duration<select id="fDur"><option value="1">1 h</option><option value="0.5">30 min</option><option value="2">2 h</option></select></label></div>
+            <div class="rec" id="rec">Recommended robot: <b>K-7 · Echo</b><br><span style="color:var(--muted);font-size:12px">Free at that time · 88% battery · closest to Hall A</span></div>
+            <label>Assign to<select id="fRobot"></select></label>
+            <button class="btn pri" id="fCreate" style="height:42px">Add to schedule</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- DEVICES -->
+    <section class="view hide" id="v-devices">
+      <div style="display:flex;align-items:center;gap:12px"><div class="tabs" id="ztabs"><button class="on" data-z="All">All zones</button><button data-z="Hall A">Hall A</button><button data-z="Hall B">Hall B</button><button data-z="Lobby">Lobby</button><button data-z="Lab">Lab</button><button data-z="Charging bay">Charging bay</button></div><span style="margin-left:auto;color:var(--muted);font-size:13px" id="devCount"></span></div>
+      <div class="grid devs" id="devs"></div>
+    </section>
+
+    <!-- AUTOMATIONS -->
+    <section class="view hide" id="v-auto">
+      <div class="grid au">
+        <div class="card" style="grid-row:span 2"><h3>Rules <span class="r" id="ruleCt"></span></h3><div id="rules" style="margin-top:4px"></div></div>
+        <div class="card">
+          <h3>Build a rule</h3>
+          <div class="if">
+            <span class="lbl">WHEN</span>
+            <div class="row"><select id="rWhen"><option>Hall A occupancy</option><option>Robot battery</option><option>CO₂ level</option><option>Time of day</option></select><select id="rOp"><option>is above</option><option>is below</option></select><input id="rVal" value="80%" aria-label="Value"></div>
+            <span class="lbl">THEN</span>
+            <div class="row"><select id="rThen"><option>Send a greeter robot</option><option>Return robot to dock</option><option>Raise ventilation</option><option>Notify operations lead</option></select></div>
+            <div class="row"><select id="rAlso"><option>and notify me on mobile</option><option>and log only</option></select></div>
+            <button class="btn pri" id="rAdd" style="height:42px">Save rule</button>
+          </div>
+        </div>
+        <div class="card" style="grid-column:2">
+          <h3>Recent runs</h3>
+          <ul class="feed"><li><time>10:52</time><span><b>Hall A over 80%</b> → Echo sent to greet</span></li><li><time>10:31</time><span><b>Iris battery 19%</b> → finished step, docked</span></li><li><time>09:47</time><span><b>Kai blocked 2 min</b> → Omar alerted on mobile</span></li></ul>
+        </div>
+      </div>
+    </section>
+  </div>
+</div>
+<div class="scrim hide" id="scrim"><div class="modal" role="dialog" aria-modal="true" aria-labelledby="mT"><h3 id="mT">Stop K-7 · Nova now?</h3><p id="mP">The robot halts all motion and holds its position. A staff member must clear the stop on the robot before it can move again.</p><div class="ac"><button class="btn" id="mNo">Cancel</button><button class="btn danger" id="mYes">Stop robot</button></div></div></div>
+<div class="toast hide" id="toast" role="status"><i></i><span id="toastT"></span></div>
+
+<script>
+(()=>{
+const Q=s=>document.querySelector(s), QA=s=>[...document.querySelectorAll(s)];
+const params=new URLSearchParams(location.search);
+if(params.get('wire')==='1') document.documentElement.classList.add('wire');
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const R=[
+ {id:'nova',name:'Nova',zone:'Hall A',task:'Greeting visitors',bat:72,st:'ok',x:150,y:150},
+ {id:'echo',name:'Echo',zone:'Hall B',task:'Product demo loop',bat:88,st:'ok',x:560,y:160},
+ {id:'atlas',name:'Atlas',zone:'Lobby',task:'Guiding visitor to Hall B',bat:64,st:'ok',x:170,y:370},
+ {id:'iris',name:'Iris',zone:'Lab',task:'Waiting at a closed door',bat:41,st:'warn',x:430,y:375},
+ {id:'kai',name:'Kai',zone:'Hall A',task:'Delivering brochures',bat:55,st:'ok',x:300,y:210},
+ {id:'luma',name:'Luma',zone:'Charging bay',task:'Charging · 78%',bat:78,st:'dock',x:680,y:380}];
+const label={ok:['ok','Working'],warn:['warn','Needs attention'],dock:['idle','Docked']};
+const views={overview:['Overview','Live state of robots and connected devices'],robot:['K-7 · Nova','Robot detail · Hall A'],tasks:['Tasks','Plan and assign robot work for today'],devices:['Devices','Control connected IoT devices by zone'],auto:['Automations','Let robots and devices react to each other']};
+function go(v){QA('.view').forEach(s=>s.classList.toggle('hide',s.id!=='v-'+v));QA('.nav button').forEach(b=>b.classList.toggle('on',b.dataset.v===v&&!b.hasAttribute('data-alerts')));Q('#title').textContent=views[v][0];Q('#sub').textContent=views[v][1];if(params.get('v')!==v){params.set('v',v);history.replaceState(null,'','?'+params)}}
+QA('.nav button').forEach(b=>b.onclick=()=>go(b.dataset.v));
+function toast(t){const el=Q('#toast');Q('#toastT').textContent=t;el.classList.remove('hide');clearTimeout(toast.t);toast.t=setTimeout(()=>el.classList.add('hide'),2600)}
+/* map + fleet */
+function drawRobots(){Q('#robotsLayer').innerHTML=R.map(r=>`<g class="rb ${r.st==='warn'?'warnr':r.st==='dock'?'dock':''}" data-r="${r.id}" transform="translate(${r.x},${r.y})" tabindex="0" role="button" aria-label="${r.name}, ${label[r.st][1]}"><circle class="halo" r="20"/><circle class="core" r="9"/><text x="15" y="-12">${r.name}</text></g>`).join('');QA('.rb').forEach(g=>{g.onclick=()=>openRobot(g.dataset.r);g.onkeydown=e=>{if(e.key==='Enter')openRobot(g.dataset.r)}})}
+function batColor(b){return b<25?'var(--bad)':b<45?'var(--warn)':'var(--ok)'}
+function drawFleet(){Q('#fleet').innerHTML=R.map(r=>`<tr data-r="${r.id}"><td><span class="rn"><img src="/robo-front.webp" alt="">K-7 · ${r.name}</span></td><td>${r.zone}</td><td>${r.task}</td><td><span class="bt"><span class="bar"><i style="width:${r.bat}%;background:${batColor(r.bat)}"></i></span>${Math.round(r.bat)}%</span></td><td><span class="chip ${label[r.st][0]}"><i></i>${label[r.st][1]}</span></td></tr>`).join('');QA('#fleet tr').forEach(t=>t.onclick=()=>openRobot(t.dataset.r))}
+function openRobot(id){const r=R.find(x=>x.id===id);Q('#rdName').textContent='K-7 · '+r.name;views.robot[0]='K-7 · '+r.name;views.robot[1]='Robot detail · '+r.zone;const c=Q('#rdChip');c.className='chip '+label[r.st][0];c.innerHTML='<i></i>'+label[r.st][1];Q('#vB').textContent=Math.round(r.bat)+'%';Q('#vBb').style.width=r.bat+'%';Q('#vBb').style.background=batColor(r.bat);Q('#mT').textContent='Stop K-7 · '+r.name+' now?';Q('#sayIn').placeholder='Type a message for '+r.name+' to say…';go('robot')}
+const alerts=[{k:'warn',t:'Iris is waiting at a closed door',d:'Lab door 2 · 3 min',a:'Open door'},{k:'bad',t:'Hall A is near capacity (84%)',d:'People counter · just now',a:'Send greeter'}];
+function drawAlerts(){Q('#alerts').innerHTML=alerts.length?alerts.map((a,i)=>`<div style="display:flex;gap:10px;align-items:center;padding:10px 12px;border-radius:10px;background:var(--${a.k}bg)"><span class="chip ${a.k}" style="background:#fff"><i></i>${a.k==='bad'?'High':'Medium'}</span><div style="flex:1;min-width:0"><b style="font-size:13px">${a.t}</b><div style="font-size:12px;color:var(--muted)">${a.d}</div></div><button class="btn" data-i="${i}" style="height:32px">${a.a}</button></div>`).join(''):'<div style="color:var(--muted);font-size:13px;padding:6px 0">No open alerts. Everything is running normally.</div>';Q('#kAl').textContent=alerts.length;Q('#alertCt').textContent=alerts.length;Q('#alertCt').classList.toggle('hide',!alerts.length);QA('#alerts .btn').forEach(b=>b.onclick=()=>{const a=alerts.splice(+b.dataset.i,1)[0];if(a.a==='Open door'){const r=R.find(x=>x.id==='iris');r.st='ok';r.task='Escorting visitors in Lab';addFeed('Lab door 2 opened remotely · Iris resumed');}else{const r=R.find(x=>x.id==='echo');r.zone='Hall A';r.x=250;r.y=120;r.task='Greeting overflow at Hall A';addFeed('Echo sent to Hall A to help with the crowd');}drawAlerts();drawRobots();drawFleet();toast(a.a==='Open door'?'Door opened · Iris is moving again':'Echo is on its way to Hall A')})}
+const feed=[['11:04','<b>Nova</b> greeted a group of 6 at Hall A'],['11:02','<b>Entry gate 2</b> logged 14 RFID badge scans'],['11:01','<b>Luma</b> docked at Dock B · charging'],['10:58','<b>Kai</b> delivered brochures to the Lab desk'],['10:55','<b>Hall B lights</b> dimmed for a talk (automation)']];
+function drawFeed(){Q('#feed').innerHTML=feed.slice(0,5).map((f,i)=>`<li class="${i===0&&feed.fresh?'new':''}"><time>${f[0]}</time><span>${f[1]}</span></li>`).join('');feed.fresh=false}
+let clock=new Date();clock.setHours(11,5,0);
+function hhmm(d){return String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0')}
+function addFeed(t){feed.unshift([hhmm(clock),t]);feed.fresh=true;drawFeed()}
+/* sparkline */
+let vis=Array.from({length:30},(_,i)=>230+i*2.6+Math.sin(i/3)*12);
+function drawSpark(){const mx=Math.max(...vis)+10,mn=Math.min(...vis)-10;Q('#sp').setAttribute('points',vis.map((v,i)=>`${i*(300/29)},${70-(v-mn)/(mx-mn)*64-3}`).join(' '))}
+/* live tick */
+const lines=['<b>Atlas</b> finished guiding a visitor to Hall B','<b>Air quality</b> in Hall A is good · CO₂ 790 ppm','<b>Echo</b> started the 11:10 demo loop','<b>Entry gate 1</b> logged 9 RFID badge scans','<b>Kai</b> picked up a delivery at the Lobby desk'];let li=0;
+function tick(){clock=new Date(clock.getTime()+60000);R.forEach(r=>{if(r.st==='dock'){r.bat=Math.min(100,r.bat+.6);r.task='Charging · '+Math.round(r.bat)+'%'}else{r.bat=Math.max(5,r.bat-.15);if(r.st==='ok'){r.x+=Math.round((Math.random()-.5)*14);r.y+=Math.round((Math.random()-.5)*10)}}});
+ const lim={'Hall A':[40,40,360,250],'Hall B':[420,80,770,250],'Lobby':[40,340,270,420],'Lab':[320,340,550,420],'Charging bay':[600,340,770,420]};R.forEach(r=>{const b=lim[r.zone];r.x=Math.min(b[2],Math.max(b[0],r.x));r.y=Math.min(b[3],Math.max(b[1],r.y))});
+ vis.push(vis[vis.length-1]+(Math.random()*8-2));vis.shift();Q('#kVis').textContent=Math.round(vis[vis.length-1]);
+ Q('#eC').textContent=Math.round(770+Math.random()*30)+' ppm';
+ if(Math.random()<.5){addFeed(lines[li++%lines.length])}
+ drawRobots();drawFleet();drawSpark();const n=R.find(r=>r.id==='nova');if(!Q('#v-robot').classList.contains('hide')&&Q('#rdName').textContent.includes('Nova')){Q('#vB').textContent=Math.round(n.bat)+'%';Q('#vBb').style.width=n.bat+'%'}
+}
+/* robot view angle */
+QA('.seg button').forEach(b=>b.onclick=()=>{QA('.seg button').forEach(x=>x.classList.toggle('on',x===b));const a=b.dataset.a;Q('#imF').style.opacity=a==='F'?1:0;Q('#imS').style.opacity=a==='S'?1:0;Q('#imB').style.opacity=a==='B'?1:0});
+Q('#bPause').onclick=function(){const p=this.querySelector('span');const paused=p.textContent==='Resume task';p.textContent=paused?'Pause task':'Resume task';toast(paused?'Task resumed':'Task paused · robot holds position')};
+Q('#bDock').onclick=()=>toast('Heading to Dock A · ETA 2 min');
+Q('#bLocate').onclick=()=>{go('overview');toast('Showing Nova on the floor map')};
+Q('#bSay').onclick=()=>{const v=Q('#sayIn').value.trim();if(!v)return;toast('Speaking: “'+v.slice(0,40)+(v.length>40?'…':'')+'”');Q('#sayIn').value=''};
+Q('#bStop').onclick=()=>Q('#scrim').classList.remove('hide');
+Q('#mNo').onclick=()=>Q('#scrim').classList.add('hide');
+Q('#mYes').onclick=()=>{Q('#scrim').classList.add('hide');const c=Q('#rdChip');c.className='chip bad';c.innerHTML='<i></i>Stopped';toast('Emergency stop sent · robot halted')};
+/* tasks */
+const T=[['nova',[[9,1,'c','Charge'],[10.67,.83,'g','Greet · Hall A'],[11.5,.75,'g','Guide tour'],[12.25,.75,'c','Charge'],[13,2,'g','Demo · Hall B'],[15.5,1.5,'p','Patrol Lab']]],['echo',[[9.5,2,'g','Demo loop · Hall B'],[12,1,'c','Charge'],[13.5,1,'d','Deliver kits'],[16,2,'g','Greet · Lobby']]],['atlas',[[9,1.5,'g','Greet · Lobby'],[10.5,1.5,'g','Guide visitors'],[12,.5,'c','Charge'],[13,3,'p','Patrol halls']]],['iris',[[9,3,'g','Lab assistant'],[12,1,'c','Charge'],[14,2,'g','Lab assistant']]],['kai',[[10,1.5,'d','Deliver brochures'],[11.5,1,'c','Charge'],[12.5,2,'d','Deliver kits'],[15,1,'p','Patrol Lobby']]],['luma',[[9,2.5,'g','Greet · Hall B'],[11,1.5,'c','Charge'],[13,3,'g','Guide tours']]]];
+function drawTL(){Q('#lanes').innerHTML=T.map(([id,bs])=>{const r=R.find(x=>x.id===id);return `<div class="tl-r"><span class="rn"><img src="/robo-front.webp" alt="">${r.name}</span><div class="lane">${bs.map(b=>`<button class="blk ${b[2]} ${b[4]?'newb':''}" style="left:${(b[0]-9)/10*100}%;width:calc(${b[1]/10*100}% - 4px)" title="${b[3]}">${b[1]<.6?'':b[1]<=1?b[3].split(' ')[0]:b[3]}</button>`).join('')}</div></div>`}).join('')+`<div class="now" style="left:calc(150px + (100% - 150px) * ${(11.08-9)/10})"></div>`;QA('.blk').forEach(b=>b.onclick=()=>toast(b.title))}
+Q('#fRobot').innerHTML=R.map(r=>`<option value="${r.id}" ${r.id==='echo'?'selected':''}>K-7 · ${r.name}</option>`).join('');
+Q('#fCreate').onclick=()=>{const id=Q('#fRobot').value,s=+Q('#fStart').value,d=+Q('#fDur').value,t=Q('#fType'),name=t.options[t.selectedIndex].text+' · '+Q('#fZone').value;const lane=T.find(x=>x[0]===id)[1];lane.forEach(b=>b[4]=false);lane.push([s,d,t.value,name,true]);drawTL();toast('Task added for '+R.find(r=>r.id===id).name+' at '+s+':00')};
+const RQ=[{t:'Bring 20 brochures to Hall B stage',by:'Omar · Hall B host',s:15,d:.5,k:'d',r:'kai'},{t:'Guide a VIP group from Lobby to Lab',by:'Front desk',s:14,d:1,k:'g',r:'atlas'},{t:'Patrol Lab after the workshop',by:'Lab lead',s:17,d:1,k:'p',r:'iris'}];
+function drawReqs(){Q('#reqCt').textContent=RQ.length?RQ.length+' waiting':'All assigned';Q('#reqs').innerHTML=RQ.length?RQ.map((q,i)=>`<div class="rule" style="grid-template-columns:1fr auto auto"><div><p style="font-weight:600">${q.t}</p><small>${q.by} · ${q.s}:00 · suggested ${R.find(r=>r.id===q.r).name}</small></div><span class="chip idle">Unassigned</span><button class="btn pri" data-i="${i}" style="height:34px">Assign</button></div>`).join(''):'<p style="color:var(--muted);font-size:13px;padding:8px 0">No waiting requests.</p>';QA('#reqs .btn').forEach(b=>b.onclick=()=>{const q=RQ.splice(+b.dataset.i,1)[0];const lane=T.find(x=>x[0]===q.r)[1];lane.forEach(x=>x[4]=false);lane.push([q.s,q.d,q.k,q.t.split(' ').slice(0,2).join(' '),true]);drawTL();drawReqs();toast('Assigned to '+R.find(r=>r.id===q.r).name)})}
+/* devices */
+const D=[{n:'Stage lights',z:'Hall A',k:'light',on:true,v:80},{n:'Info display',z:'Hall A',k:'screen',on:true,s:'Welcome loop'},{n:'Climate sensor',z:'Hall A',k:'sensor',on:true,r:'22.4°C · 46%'},{n:'Ceiling lights',z:'Hall B',k:'light',on:true,v:35},{n:'Air quality',z:'Hall B',k:'air',on:true,r:'810 ppm CO₂'},{n:'Entry gate · RFID',z:'Lobby',k:'gate',on:true,r:'412 scans today'},{n:'People counter',z:'Lobby',k:'sensor',on:true,r:'312 inside'},{n:'Lab door 2',z:'Lab',k:'door',on:false,r:'Locked'},{n:'Workbench power',z:'Lab',k:'plug',on:true,r:'1.2 kW'},{n:'Dock A',z:'Charging bay',k:'dock',on:true,r:'Free'},{n:'Dock B',z:'Charging bay',k:'dock',on:true,r:'Luma · 78%'},{n:'Ventilation',z:'Hall B',k:'air',on:true,v:55}];
+const ico={light:'<path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7V16h8v-1.3A7 7 0 0 0 12 2z"/>',screen:'<rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/>',sensor:'<path d="M14 14.8V4a2 2 0 0 0-4 0v10.8a4 4 0 1 0 4 0z"/>',air:'<path d="M3 8h11a3 3 0 1 0-3-3M3 12h16a3 3 0 1 1-3 3M3 16h7"/>',gate:'<rect x="4" y="3" width="16" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h3"/>',door:'<path d="M6 21V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v17M3 21h18M14 12h.01"/>',plug:'<path d="M9 2v6M15 2v6M6 8h12v4a6 6 0 0 1-12 0zM12 18v4"/>',dock:'<rect x="6" y="7" width="12" height="14" rx="2"/><path d="M10 3h4M11 11l-2 4h6l-2 4"/>'};
+let zone='All';
+function drawDevs(){const list=D.filter(d=>zone==='All'||d.z===zone);Q('#devCount').textContent=list.filter(d=>d.on).length+' of '+list.length+' on';Q('#devs').innerHTML=list.map(d=>{const i=D.indexOf(d);const lbl=d.k==='door'?(d.on?'Open':'Locked'):(d.on?'On':'Off');return `<div class="card dv ${d.on?'onn':''}"><div class="hd"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${ico[d.k]}</svg></div><div><h4>${d.n}</h4><div class="z">${d.z}</div></div><button class="sw" role="switch" aria-checked="${d.on}" aria-label="${d.n}" data-i="${i}"></button></div>${d.v!=null?`<div class="val">${d.on?d.v:0}<small>%</small></div><input type="range" min="0" max="100" value="${d.v}" data-i="${i}" aria-label="${d.n} level" ${d.on?'':'disabled'}>`:`<div class="val" style="font-size:20px">${d.k==='door'?lbl:d.k==='screen'?(d.on?d.s:'Off'):d.r}</div>`}<div class="meta"><span>${lbl}</span><span>Updated just now</span></div></div>`}).join('');
+ QA('.sw').forEach(s=>s.onclick=()=>{const d=D[+s.dataset.i];d.on=!d.on;drawDevs();toast(d.n+(d.k==='door'?(d.on?' opened':' locked'):(d.on?' turned on':' turned off')))});
+ QA('#devs input[type=range]').forEach(r=>r.oninput=()=>{D[+r.dataset.i].v=+r.value;r.previousElementSibling.innerHTML=r.value+'<small>%</small>'})}
+QA('#ztabs button').forEach(b=>b.onclick=()=>{QA('#ztabs button').forEach(x=>x.classList.toggle('on',x===b));zone=b.dataset.z;drawDevs()});
+/* automations */
+const U=[{w:['Hall A occupancy','above 80%'],t:'Send the nearest free robot to greet',on:true,f:'Ran 2 times today'},{w:['Robot battery','below 20%'],t:'Finish the current step, then return to dock',on:true,f:'Ran 1 time today'},{w:['CO₂ level','above 1000 ppm'],t:'Raise ventilation and notify the operations lead',on:true,f:'Not triggered today'},{w:['A robot is blocked','for 2 minutes'],t:'Alert the nearest staff member on mobile',on:true,f:'Ran 1 time today'},{w:['Time is','18:00'],t:'All robots to dock · lights to 20%',on:false,f:'Paused'}];
+function drawRules(){Q('#ruleCt').textContent=U.filter(u=>u.on).length+' active';Q('#rules').innerHTML=U.map((u,i)=>`<div class="rule"><div><p>When <span>${u.w[0]}</span> is <span>${u.w[1]}</span> → <span class="t">${u.t}</span></p><small>${u.f}</small></div><button class="sw" role="switch" aria-checked="${u.on}" aria-label="Rule ${i+1}" data-i="${i}"></button></div>`).join('');QA('#rules .sw').forEach(s=>s.onclick=()=>{const u=U[+s.dataset.i];u.on=!u.on;u.f=u.on?'Active':'Paused';drawRules()})}
+Q('#rAdd').onclick=()=>{U.unshift({w:[Q('#rWhen').value,Q('#rOp').value.replace('is ','')+' '+Q('#rVal').value],t:Q('#rThen').value+' '+Q('#rAlso').value.replace('and ','· '),on:true,f:'New · active'});drawRules();toast('Rule saved')};
+/* init */
+drawRobots();drawFleet();drawAlerts();drawFeed();drawSpark();drawTL();drawReqs();drawDevs();drawRules();
+const v0=params.get('v');if(v0&&views[v0])go(v0);
+if(params.get('r'))openRobot(params.get('r'));
+if(params.get('a')){const b=QA('.seg button').find(x=>x.dataset.a===params.get('a'));if(b)b.click()}
+if(params.get('modal')==='1')Q('#scrim').classList.remove('hide');
+if(params.get('z')){const b=QA('#ztabs button').find(x=>x.dataset.z===params.get('z'));if(b)b.click()}
+if(!reduce&&params.get('still')!=='1')setInterval(tick,2500);
+})();
+</script>
+</body>
+</html>
