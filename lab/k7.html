@@ -1,0 +1,262 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta name="robots" content="noindex, nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kesavan Robotics — K-7 Humanoid</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&amp;display=swap">
+<style>
+body{margin:0;background:#FFFFFF;-webkit-font-smoothing:antialiased}
+a{color:#111111}a:hover{color:#023785}
+.lift{transition:transform .35s ease,box-shadow .35s ease}.lift:hover{transform:translateY(-4px);box-shadow:0 18px 40px rgba(17,17,17,.08)}
+.pill{transition:background .2s,color .2s}.pill:hover{background:#023785;color:#FFFFFF}
+.view{transition:opacity .25s linear}
+@media (max-width: 1024px){
+.hero{height:auto !important}.hero > div{padding-top:48px !important}.h1{font-size:120px !important}
+.stage{flex:1 1 100% !important;height:620px !important}.stage img{height:560px !important}
+.h2{font-size:52px !important}.specnav{position:static !important;max-width:none !important;flex:1 1 100% !important;flex-direction:row !important;flex-wrap:wrap}
+.namecard{height:500px !important}.bigword{font-size:160px !important;top:170px !important}.namerobot{height:900px !important}}
+@media (max-width: 640px){
+.nl{display:none}[style*="max-width: 1360px"],[style*="max-width: 860px"]{padding-left:20px !important;padding-right:20px !important}
+section[style*="padding: 120px"],div[style*="padding: 120px"]{padding-top:72px !important;padding-bottom:72px !important}
+.h1{font-size:88px !important}.stage{height:500px !important}.stage img{height:440px !important}
+.h2{font-size:38px !important}.lead{font-size:21px !important}.cta{padding:40px 24px !important}
+.namecard{height:380px !important}.bigword{font-size:84px !important;top:150px !important}.namerobot{height:700px !important}
+.span2{grid-column:auto !important}}
+@media (prefers-reduced-motion: reduce){.lift,.pill,.view{transition:none}.lift:hover{transform:none}}
+</style>
+</head>
+<body>
+
+
+<div style="font-family: 'Inter', system-ui, sans-serif; color: #111111; background: #FFFFFF; overflow-x: clip">
+
+<div aria-hidden="true" style="position: fixed; top: 0; left: 0; height: 2px; width: 0%; background: #023785; z-index: 60"></div>
+
+<header style="position: sticky; top: 0; z-index: 50; background: #E6E6E8; border-bottom: 1px solid transparent">
+<nav style="max-width: 1360px; margin: 0 auto; padding: 16px 40px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px">
+<a href="#top" style="display: flex; align-items: center; gap: 10px; text-decoration: none">
+<img src="/lab/k7/logo.webp" alt="" style="width: 32px; height: 27px; object-fit: contain; mix-blend-mode: multiply">
+<span style="font-weight: 600; font-size: 15px; letter-spacing: 0.02em">KESAVAN ROBOTICS</span>
+</a>
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 32px; font-size: 13px; font-weight: 500; letter-spacing: 0.04em">
+<a href="#top" class="nl" style="text-decoration: none">K-7</a>
+<a href="#features" class="nl" style="text-decoration: none">FEATURES</a>
+<a href="#specs" class="nl" style="text-decoration: none">SPECS</a>
+<a href="#use" class="nl" style="text-decoration: none">APPLICATIONS</a>
+<a class="pill" href="#contact" style="text-decoration: none; border: 1px solid #111111; padding: 10px 18px; border-radius: 999px">BOOK A DEMO</a>
+</div>
+</nav>
+</header>
+
+<section id="top" class="hero" style="position: relative; height: 860px; overflow: hidden; background: #E6E6E8">
+<div style="position: relative; max-width: 1360px; height: 100%; margin: 0 auto; padding: 72px 40px 48px; box-sizing: border-box; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 24px">
+<div style="flex: 1 1 420px; display: flex; flex-direction: column; justify-content: space-between; transform: translate3d(0,0px,0)">
+<div>
+<h1 class="h1" style="margin: 0; font-size: 168px; line-height: 0.9; font-weight: 300; letter-spacing: -0.05em">K-7</h1>
+<p style="margin: 18px 0 0; font-size: 15px; color: #5E626B">Humanoid robot · 2026</p>
+</div>
+<div>
+<p style="margin: 0 0 6px; font-size: 12px; letter-spacing: 0.08em; color: #5E626B">PRODUCT NAME</p>
+<p style="margin: 0 0 28px; font-size: 34px; font-weight: 300; letter-spacing: -0.02em">Intelligent humanoid</p>
+<div style="display: flex; flex-wrap: wrap; gap: 12px">
+<div style="background: #FFFFFF; border-radius: 14px; padding: 20px 22px; min-width: 150px"><p style="margin: 0; font-size: 32px; font-weight: 400; letter-spacing: -0.02em">≈35 kg</p><p style="margin: 6px 0 0; font-size: 12px; color: #5E626B">Weight</p></div>
+<div style="background: #FFFFFF; border-radius: 14px; padding: 20px 22px; min-width: 150px"><p style="margin: 0; font-size: 32px; font-weight: 400; letter-spacing: -0.02em">120 N·m</p><p style="margin: 6px 0 0; font-size: 12px; color: #5E626B">Max joint torque</p></div>
+<div style="background: #FFFFFF; border-radius: 14px; padding: 20px 22px; min-width: 150px"><p style="margin: 0; font-size: 32px; font-weight: 400; letter-spacing: -0.02em">~2 h</p><p style="margin: 6px 0 0; font-size: 12px; color: #5E626B">Battery life</p></div>
+</div>
+</div>
+</div>
+<div class="stage" style="flex: 0 1 520px; height: 740px; position: relative; align-self: flex-end; transform: translate3d(0,0px,0)">
+<div id="turn" style="position: absolute; inset: 0 0 56px 0">
+<img id="vF" class="view" src="/lab/k7/new_cut.webp" alt="K-7 humanoid robot, front view" draggable="false" style="position: absolute; left: 50%; bottom: 0; height: 680px; width: auto; transform: translateX(-50%); opacity: 1">
+<img id="vL" class="view" src="/lab/k7/side_l.webp" alt="" draggable="false" style="position: absolute; left: 50%; bottom: 0; height: 680px; width: auto; transform: translateX(-50%); opacity: 0">
+<img id="vB" class="view" src="/lab/k7/back_new.webp" alt="" draggable="false" style="position: absolute; left: 50%; bottom: 0; height: 680px; width: auto; transform: translateX(-50%); opacity: 0">
+<img id="vR" class="view" src="/lab/k7/side_r.webp" alt="" draggable="false" style="position: absolute; left: 50%; bottom: 0; height: 680px; width: auto; transform: translateX(-50%); opacity: 0">
+</div>
+<div aria-hidden="true" style="position: absolute; left: 0; right: 0; bottom: 0; display: flex; justify-content: center; align-items: center; gap: 18px; font-size: 12px; letter-spacing: 0.08em">
+<span id="lblB1" style="color: #5E626B">BACK</span>
+<span id="lblL" style="color: #5E626B">LEFT</span>
+<span id="lblF" style="color: #111111; font-weight: 600">FRONT</span>
+<span id="lblR" style="color: #5E626B">RIGHT</span>
+<span id="lblB2" style="color: #5E626B">BACK</span>
+</div>
+</div>
+</div>
+</section>
+
+<section style="max-width: 860px; margin: 0 auto; padding: 120px 40px; box-sizing: border-box; text-align: center">
+<p style="margin: 0 0 18px; font-size: 12px; letter-spacing: 0.08em; color: #5E626B">HARDWARE OVERVIEW</p>
+<p class="lead" style="margin: 0; font-size: 28px; line-height: 1.4; font-weight: 400; letter-spacing: -0.01em">A 130 cm humanoid with a lifelike head, dexterous hands and 120 N·m joints — built to greet, guide and work beside people.</p>
+<p style="margin: 18px 0 0; font-size: 17px; line-height: 1.6; color: #5E626B">Swappable branded chest plate, lit joints and soles, and a compact frame that fits showrooms, lobbies and labs.</p>
+</section>
+
+<section id="name" style="max-width: 1360px; margin: 0 auto; padding: 0 40px; box-sizing: border-box">
+<div class="namecard" style="position: relative; height: 620px; border-radius: 20px; background: #F2F2F4; overflow: hidden">
+<p style="position: absolute; left: 32px; top: 28px; margin: 0; font-size: 20px; font-weight: 500">K-7</p>
+<p style="position: absolute; left: 32px; top: 58px; margin: 0; font-size: 13px; color: #5E626B">Kesavan Robotics humanoid platform</p>
+<div class="bigword" aria-hidden="true" style="position: absolute; left: 0; right: 0; top: 190px; text-align: center; font-size: 230px; line-height: 1; font-weight: 600; letter-spacing: -0.04em; color: #023785; white-space: nowrap; transform: translate3d(0px,0,0)">KESAVAN</div>
+<img src="/lab/k7/new_cut.webp" alt="K-7 upper body" class="namerobot" style="position: absolute; left: 50%; top: 70px; height: 1100px; width: auto; transform: translate(-50%, 0px)">
+<p style="position: absolute; left: 32px; bottom: 28px; margin: 0; font-size: 13px; line-height: 1.5; max-width: 200px">Branded chest plate, swappable per client or event</p>
+</div>
+</section>
+
+<section id="features" style="max-width: 1360px; margin: 0 auto; padding: 20px 40px 120px; box-sizing: border-box">
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); grid-auto-rows: 230px; grid-auto-flow: dense; gap: 16px">
+<div class="lift" style="grid-row: span 2; position: relative; border-radius: 20px; overflow: hidden; background: #023785">
+<img src="/lab/k7/face_card.webp" alt="Realistic head close-up" style="position: absolute; left: 0; top: 56px; width: 100%; height: 110%; object-fit: cover; object-position: 50% 0; transform: translateY(-8%)">
+<p style="position: absolute; left: 22px; bottom: 20px; margin: 0; font-size: 14px; font-weight: 500; color: #FFFFFF">Realistic head</p>
+</div>
+<div class="lift" style="grid-row: span 2; border-radius: 20px; background: #F2F2F4; padding: 24px; box-sizing: border-box; display: flex; flex-direction: column; justify-content: space-between">
+<div><p style="margin: 0 0 10px; font-size: 12px; color: #5E626B">Interaction</p><p style="margin: 0; font-size: 26px; line-height: 1.2; font-weight: 400; letter-spacing: -0.01em">Lifelike face and dexterous hands</p></div>
+<div><p style="margin: 0; font-size: 44px; font-weight: 300; letter-spacing: -0.03em">120 N·m</p><p style="margin: 6px 0 0; font-size: 12px; color: #5E626B">Maximum joint torque</p></div>
+</div>
+<div class="lift" style="border-radius: 20px; background: #F2F2F4; padding: 24px; box-sizing: border-box; display: flex; flex-direction: column; justify-content: space-between">
+<p style="margin: 0; font-size: 12px; color: #5E626B">Weight</p>
+<p style="margin: 0; font-size: 44px; font-weight: 300; letter-spacing: -0.03em">≈35 kg</p>
+</div>
+<div class="lift" style="grid-row: span 2; position: relative; border-radius: 20px; overflow: hidden; background: #0C2744">
+<img src="/lab/k7/hand.webp" alt="Dexterous robotic hand" style="position: absolute; left: 0; top: 0; width: 100%; height: 120%; object-fit: cover; transform: translateY(-8%)">
+<p style="position: absolute; left: 22px; top: 20px; margin: 0; font-size: 14px; font-weight: 500; color: #FFFFFF">Dexterous hand</p>
+</div>
+<div class="lift" style="position: relative; border-radius: 20px; overflow: hidden; background: #023785">
+<img src="/lab/k7/foot.webp" alt="Robot foot with lit sole" style="position: absolute; right: 0; top: 0; width: 60%; height: 120%; object-fit: cover; transform: translateY(-8%)">
+<p style="position: absolute; left: 22px; bottom: 20px; margin: 0; font-size: 14px; line-height: 1.4; font-weight: 500; color: #FFFFFF; max-width: 40%">Lit, cushioned soles</p>
+</div>
+<div class="lift span2" style="grid-column: span 2; position: relative; border-radius: 20px; overflow: hidden; background: #F2F2F4">
+<img src="/lab/k7/brand.webp" alt="Branded chest plate" style="position: absolute; right: 0; top: 0; width: 55%; height: 120%; object-fit: cover; transform: translateY(-8%)">
+<div style="position: absolute; left: 24px; top: 22px; max-width: 40%"><p style="margin: 0 0 8px; font-size: 12px; color: #5E626B">Custom branding</p><p style="margin: 0; font-size: 22px; line-height: 1.25; font-weight: 400">Your mark on the chest plate</p></div>
+</div>
+<div class="lift" style="border-radius: 20px; background: #F2F2F4; padding: 24px; box-sizing: border-box; display: flex; flex-direction: column; justify-content: space-between">
+<p style="margin: 0; font-size: 12px; color: #5E626B">Height</p>
+<p style="margin: 0; font-size: 44px; font-weight: 300; letter-spacing: -0.03em">130 cm</p>
+</div>
+<div class="lift" style="border-radius: 20px; background: #F2F2F4; padding: 24px; box-sizing: border-box; display: flex; flex-direction: column; justify-content: space-between">
+<p style="margin: 0; font-size: 12px; color: #5E626B">Battery life</p>
+<p style="margin: 0; font-size: 44px; font-weight: 300; letter-spacing: -0.03em">~2 h</p>
+</div>
+</div>
+</section>
+
+<section id="specs" style="background: #F7F7F8">
+<div style="max-width: 1360px; margin: 0 auto; padding: 120px 40px; box-sizing: border-box">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 24px; margin-bottom: 64px">
+<div>
+<p style="margin: 0 0 14px; font-size: 12px; letter-spacing: 0.08em; color: #5E626B">TECH SPECS</p>
+<h2 class="h2" style="margin: 0; font-size: 72px; line-height: 1; font-weight: 300; letter-spacing: -0.04em">K-7 <span style="color: #023785">by the numbers.</span></h2>
+</div>
+<div style="display: flex; flex-direction: column; align-items: flex-end; gap: 8px">
+<span style="font-size: 12px; letter-spacing: 0.06em; color: #111111; background: #FFFFFF; border-radius: 999px; padding: 8px 14px">SPEC SHEET v1.0 · DEC 2026</span>
+<span style="font-size: 13px; color: #5E626B">Specifications may change with future upgrades.</span>
+</div>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 48px; align-items: flex-start">
+<nav class="specnav" aria-label="Spec groups" style="flex: 1 1 220px; max-width: 260px; position: sticky; top: 96px; display: flex; flex-direction: column">
+<button style="text-align: left; border: 0; background: transparent; cursor: pointer; font: inherit; padding: 10px 0 10px 14px; border-left: 2px solid #023785; color: #111111; font-size: 15px">Physical</button>
+<button style="text-align: left; border: 0; background: transparent; cursor: pointer; font: inherit; padding: 10px 0 10px 14px; border-left: 2px solid #E0E0E3; color: #5E626B; font-size: 15px">Perception system</button>
+<button style="text-align: left; border: 0; background: transparent; cursor: pointer; font: inherit; padding: 10px 0 10px 14px; border-left: 2px solid #E0E0E3; color: #5E626B; font-size: 15px">Interaction module</button>
+<button style="text-align: left; border: 0; background: transparent; cursor: pointer; font: inherit; padding: 10px 0 10px 14px; border-left: 2px solid #E0E0E3; color: #5E626B; font-size: 15px">Performance</button>
+<button style="text-align: left; border: 0; background: transparent; cursor: pointer; font: inherit; padding: 10px 0 10px 14px; border-left: 2px solid #E0E0E3; color: #5E626B; font-size: 15px">Energy &amp; power</button>
+<button style="text-align: left; border: 0; background: transparent; cursor: pointer; font: inherit; padding: 10px 0 10px 14px; border-left: 2px solid #E0E0E3; color: #5E626B; font-size: 15px">Compute &amp; control</button>
+<button style="text-align: left; border: 0; background: transparent; cursor: pointer; font: inherit; padding: 10px 0 10px 14px; border-left: 2px solid #E0E0E3; color: #5E626B; font-size: 15px">Software &amp; services</button>
+<a class="pill" href="#contact" style="margin-top: 28px; text-decoration: none; border: 1px solid #111111; padding: 12px 20px; border-radius: 999px; font-size: 14px; font-weight: 500; text-align: center; white-space: nowrap">Get spec sheet (PDF)</a>
+</nav>
+<div style="flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column; gap: 20px">
+<div id="sg0" style="scroll-margin-top: 96px; background: #FFFFFF; border-radius: 20px; padding: 8px 28px 12px">
+<h3 style="margin: 0; padding: 22px 0 14px; font-size: 22px; font-weight: 500">Physical</h3>
+<div style="display: flex; justify-content: space-between; gap: 24px; padding: 16px 0; border-top: 1px solid #EBEBED"><span style="font-size: 15px; color: #5E626B">Height</span><span style="font-size: 15px; font-weight: 500; text-align: right">130 cm</span></div>
+<div style="display: flex; justify-content: space-between; gap: 24px; padding: 16px 0; border-top: 1px solid #EBEBED"><span style="font-size: 15px; color: #5E626B">Weight</span><span style="font-size: 15px; font-weight: 500; text-align: right">≈ 35 kg</span></div>
+<div style="display: flex; justify-content: space-between; gap: 24px; padding: 16px 0; border-top: 1px solid #EBEBED"><span style="font-size: 15px; color: #5E626B">Degrees of freedom</span><span style="font-size: 12px; color: #5E626B; background: #F2F2F4; border-radius: 6px; padding: 4px 8px">TBC</span></div>
+<div style="display: flex; justify-content: space-between; gap: 24px; padding: 16px 0; border-top: 1px solid #EBEBED"><span style="font-size: 15px; color: #5E626B">Body materials</span><span style="font-size: 12px; color: #5E626B; background: #F2F2F4; border-radius: 6px; padding: 4px 8px">TBC</span></div>
+</div>
+<div id="sg1" style="scroll-margin-top: 96px; background: #FFFFFF; border-radius: 20px; padding: 8px 28px 12px">
+<h3 style="margin: 0; padding: 22px 0 14px; font-size: 22px; font-weight: 500">Perception system</h3>
+<div style="display: flex; justify-content: space-between; gap: 24px; padding: 16px 0; border-top: 1px solid #EBEBED"><span style="font-size: 15px; color: #5E626B">RGB-D camera</span><span style="font-size: 12px; color: #5E626B; background: #F2F2F4; border-radius: 6px; padding: 4px 8px">TBC</span></div>
+<div style="display: flex; justify-content: space-between; gap: 24px; padding: 16px 0; border-top: 1px solid #EBEBED"><span style="font-size: 15px; color: #5E626B">Microphone array</span><span style="font-size: 12px; color: #5E626B; background: #F2F2F4; border-radius: 6px; padding: 4px 8px">TBC</span></div>
+<div style="display: flex; justify-content: space-between; gap: 24px; padding: 16px 0; border-top: 1px solid #EBEBED"><span style="font-size: 15px; color: #5E626B">Touch sensors</span><span style="font-size: 12px; color: #5E626B; background: #F2F2F4; border-radius: 6px; padding: 4px 8px">TBC</span></div>
+<div style="display: flex; justify-content: space-between; gap: 24px; padding: 16px 0; border-top: 1px solid #EBEBED"><span style="font-size: 15px; color: #5E626B">Positioning</span><span style="font-size: 12px; color: #5E626B; background: #F2F2F4; border-radius: 6px; padding: 4px 8px">TBC</span></div>
+</div>
+<div id="sg2" style="scroll-margin-top: 96px; background: #FFFFFF; border-radius: 20px; padding: 8px 28px 12px">
+<h3 style="margin: 0; padding: 22px 0 14px; font-size: 22px; font-weight: 500">Interaction module</h3>
+<div style="display: flex; justify-content: space-between; gap: 24px; padding: 16px 0; border-top: 1px solid #EBEBED"><span style="font-size: 15px; color: #5E626B">Head</span><span style="font-size: 15px; font-weight: 500; text-align: right">Realistic, lifelike face</span></div>
+<div style="display: flex; justify-content: space-between; gap: 24px; padding: 16px 0; border-top: 1px solid #EBEBED"><span style="font-size: 15px; color: #5E626B">Indicator lights</span><span style="font-size: 15px; font-weight: 500; text-align: right">Lit joints and soles</span></div>
+<div style="display: flex; justify-content: space-between; gap: 24px; padding: 16px 0; border-top: 1px solid #EBEBED"><span style="font-size: 15px; color: #5E626B">Speaker</span><span style="font-size: 12px; color: #5E626B; background: #F2F2F4; border-radius: 6px; padding: 4px 8px">TBC</span></div>
+<div style="display: flex; justify-content: space-between; gap: 24px; padding: 16px 0; border-top: 1px solid #EBEBED"><span style="font-size: 15px; color: #5E626B">Connectivity</span><span style="font-size: 12px; color: #5E626B; background: #F2F2F4; border-radius: 6px; padding: 4px 8px">TBC</span></div>
+</div>
+<div id="sg3" style="scroll-margin-top: 96px; background: #FFFFFF; border-radius: 20px; padding: 8px 28px 12px">
+<h3 style="margin: 0; padding: 22px 0 14px; font-size: 22px; font-weight: 500">Performance</h3>
+<div style="display: flex; justify-content: space-between; gap: 24px; padding: 16px 0; border-top: 1px solid #EBEBED"><span style="font-size: 15px; color: #5E626B">Max joint torque</span><span style="font-size: 15px; font-weight: 500; text-align: right">120 N·m</span></div>
+<div style="display: flex; justify-content: space-between; gap: 24px; padding: 16px 0; border-top: 1px solid #EBEBED"><span style="font-size: 15px; color: #5E626B">Hands</span><span style="font-size: 15px; font-weight: 500; text-align: right">Dexterous, articulated fingers</span></div>
+<div style="display: flex; justify-content: space-between; gap: 24px; padding: 16px 0; border-top: 1px solid #EBEBED"><span style="font-size: 15px; color: #5E626B">Single-arm payload</span><span style="font-size: 12px; color: #5E626B; background: #F2F2F4; border-radius: 6px; padding: 4px 8px">TBC</span></div>
+<div style="display: flex; justify-content: space-between; gap: 24px; padding: 16px 0; border-top: 1px solid #EBEBED"><span style="font-size: 15px; color: #5E626B">Walking speed</span><span style="font-size: 12px; color: #5E626B; background: #F2F2F4; border-radius: 6px; padding: 4px 8px">TBC</span></div>
+</div>
+<div id="sg4" style="scroll-margin-top: 96px; background: #FFFFFF; border-radius: 20px; padding: 8px 28px 12px">
+<h3 style="margin: 0; padding: 22px 0 14px; font-size: 22px; font-weight: 500">Energy &amp; power</h3>
+<div style="display: flex; justify-content: space-between; gap: 24px; padding: 16px 0; border-top: 1px solid #EBEBED"><span style="font-size: 15px; color: #5E626B">Battery life</span><span style="font-size: 15px; font-weight: 500; text-align: right">~ 2 h</span></div>
+<div style="display: flex; justify-content: space-between; gap: 24px; padding: 16px 0; border-top: 1px solid #EBEBED"><span style="font-size: 15px; color: #5E626B">Battery capacity</span><span style="font-size: 12px; color: #5E626B; background: #F2F2F4; border-radius: 6px; padding: 4px 8px">TBC</span></div>
+<div style="display: flex; justify-content: space-between; gap: 24px; padding: 16px 0; border-top: 1px solid #EBEBED"><span style="font-size: 15px; color: #5E626B">Charging time</span><span style="font-size: 12px; color: #5E626B; background: #F2F2F4; border-radius: 6px; padding: 4px 8px">TBC</span></div>
+<div style="display: flex; justify-content: space-between; gap: 24px; padding: 16px 0; border-top: 1px solid #EBEBED"><span style="font-size: 15px; color: #5E626B">Battery swap</span><span style="font-size: 12px; color: #5E626B; background: #F2F2F4; border-radius: 6px; padding: 4px 8px">TBC</span></div>
+</div>
+<div id="sg5" style="scroll-margin-top: 96px; background: #FFFFFF; border-radius: 20px; padding: 8px 28px 12px">
+<h3 style="margin: 0; padding: 22px 0 14px; font-size: 22px; font-weight: 500">Compute &amp; control</h3>
+<div style="display: flex; justify-content: space-between; gap: 24px; padding: 16px 0; border-top: 1px solid #EBEBED"><span style="font-size: 15px; color: #5E626B">Main computing board</span><span style="font-size: 12px; color: #5E626B; background: #F2F2F4; border-radius: 6px; padding: 4px 8px">TBC</span></div>
+<div style="display: flex; justify-content: space-between; gap: 24px; padding: 16px 0; border-top: 1px solid #EBEBED"><span style="font-size: 15px; color: #5E626B">Handheld remote control</span><span style="font-size: 12px; color: #5E626B; background: #F2F2F4; border-radius: 6px; padding: 4px 8px">TBC</span></div>
+</div>
+<div id="sg6" style="scroll-margin-top: 96px; background: #FFFFFF; border-radius: 20px; padding: 8px 28px 12px">
+<h3 style="margin: 0; padding: 22px 0 14px; font-size: 22px; font-weight: 500">Software &amp; services</h3>
+<div style="display: flex; justify-content: space-between; gap: 24px; padding: 16px 0; border-top: 1px solid #EBEBED"><span style="font-size: 15px; color: #5E626B">Custom branding</span><span style="font-size: 15px; font-weight: 500; text-align: right">Swappable chest plate</span></div>
+<div style="display: flex; justify-content: space-between; gap: 24px; padding: 16px 0; border-top: 1px solid #EBEBED"><span style="font-size: 15px; color: #5E626B">OTA upgrades</span><span style="font-size: 12px; color: #5E626B; background: #F2F2F4; border-radius: 6px; padding: 4px 8px">TBC</span></div>
+<div style="display: flex; justify-content: space-between; gap: 24px; padding: 16px 0; border-top: 1px solid #EBEBED"><span style="font-size: 15px; color: #5E626B">SDK / secondary development</span><span style="font-size: 12px; color: #5E626B; background: #F2F2F4; border-radius: 6px; padding: 4px 8px">TBC</span></div>
+<div style="display: flex; justify-content: space-between; gap: 24px; padding: 16px 0; border-top: 1px solid #EBEBED"><span style="font-size: 15px; color: #5E626B">Fleet management software</span><span style="font-size: 12px; color: #5E626B; background: #F2F2F4; border-radius: 6px; padding: 4px 8px">TBC</span></div>
+</div>
+<p style="margin: 8px 0 0; font-size: 13px; line-height: 1.6; color: #5E626B">TBC values are being finalised. Figures are for reference and may differ by configuration.</p>
+</div>
+</div>
+</div>
+</section>
+
+<section id="use" style="max-width: 1360px; margin: 0 auto; padding: 120px 40px; box-sizing: border-box">
+<p style="margin: 0 0 14px; font-size: 12px; letter-spacing: 0.08em; color: #5E626B">APPLICATIONS</p>
+<h2 class="h2" style="margin: 0 0 48px; font-size: 56px; line-height: 1.05; font-weight: 300; letter-spacing: -0.03em">Where K-7 works.</h2>
+<div style="display: flex; flex-wrap: wrap; gap: 16px">
+<article class="lift" style="flex: 1 1 300px; min-width: 0; border-radius: 20px; background: #F2F2F4; overflow: hidden">
+<div style="height: 300px; overflow: hidden; background: #E6E6E8"><img src="/lab/k7/brand.webp" alt="Branded chest plate" style="width: 100%; height: 100%; object-fit: cover; display: block"></div>
+<div style="padding: 24px"><p style="margin: 0 0 8px; font-size: 12px; color: #5E626B">01</p><h3 style="margin: 0; font-size: 22px; font-weight: 500">Events &amp; brand activations</h3><p style="margin: 10px 0 0; font-size: 15px; line-height: 1.55; color: #5E626B">A branded humanoid that draws a crowd, greets guests and stays on message all day.</p></div>
+</article>
+<article class="lift" style="flex: 1 1 300px; min-width: 0; border-radius: 20px; background: #F2F2F4; overflow: hidden">
+<div style="height: 300px; overflow: hidden; background: #E6E6E8"><img src="/lab/k7/face_app.webp" alt="Realistic robot head" style="width: 100%; height: 100%; object-fit: cover; object-position: 50% 20%; display: block"></div>
+<div style="padding: 24px"><p style="margin: 0 0 8px; font-size: 12px; color: #5E626B">02</p><h3 style="margin: 0; font-size: 22px; font-weight: 500">Reception &amp; guest guidance</h3><p style="margin: 10px 0 0; font-size: 15px; line-height: 1.55; color: #5E626B">Front-of-house welcome for malls, hotels and showrooms — a familiar face that points the way.</p></div>
+</article>
+<article class="lift" style="flex: 1 1 300px; min-width: 0; border-radius: 20px; background: #F2F2F4; overflow: hidden">
+<div style="height: 300px; overflow: hidden; background: #E6E6E8"><img src="/lab/k7/hand.webp" alt="Dexterous robot hand" style="width: 100%; height: 100%; object-fit: cover; display: block"></div>
+<div style="padding: 24px"><p style="margin: 0 0 8px; font-size: 12px; color: #5E626B">03</p><h3 style="margin: 0; font-size: 22px; font-weight: 500">Research &amp; education</h3><p style="margin: 10px 0 0; font-size: 15px; line-height: 1.55; color: #5E626B">An open platform for labs and classrooms exploring manipulation and human–robot interaction.</p></div>
+</article>
+</div>
+</section>
+
+<section id="contact" style="max-width: 1360px; margin: 0 auto; padding: 0 40px 120px; box-sizing: border-box">
+<div class="cta" style="border-radius: 20px; background: #023785; color: #FFFFFF; padding: 72px 56px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 32px">
+<h2 class="h2" style="margin: 0; font-size: 72px; line-height: 1; font-weight: 300; letter-spacing: -0.04em">Meet K-7<br>in person.</h2>
+<div style="display: flex; flex-direction: column; gap: 18px; max-width: 360px">
+<p style="margin: 0; font-size: 16px; line-height: 1.55; color: #D6DEEE">Book a live demo for your venue, brand activation or lab. We’ll bring the robot.</p>
+<div style="display: flex; flex-wrap: wrap; gap: 10px">
+<a href="mailto:[YOUR EMAIL]" style="text-decoration: none; background: #FFFFFF; color: #023785; padding: 14px 24px; border-radius: 999px; font-weight: 500; font-size: 15px">Book a demo</a>
+<a href="#specs" style="text-decoration: none; border: 1px solid #FFFFFF; color: #FFFFFF; padding: 13px 22px; border-radius: 999px; font-weight: 500; font-size: 15px">Spec sheet</a>
+</div>
+</div>
+</div>
+</section>
+
+<footer style="border-top: 1px solid #EBEBED">
+<div style="max-width: 1360px; margin: 0 auto; padding: 36px 40px; box-sizing: border-box; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 20px; font-size: 13px; color: #5E626B">
+<span style="color: #111111; font-weight: 600; letter-spacing: 0.02em">KESAVAN ROBOTICS</span>
+<div style="display: flex; flex-wrap: wrap; gap: 28px"><span>Al Barsha First, Dubai</span><a href="tel:+971544090452" style="color: #5E626B; text-decoration: none">+971 54 409 0452</a><span>© 2026 Kesavan Robotics</span></div>
+</div>
+</footer>
+</div>
+
+
+</body>
+</html>
