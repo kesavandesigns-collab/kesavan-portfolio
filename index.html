@@ -41,6 +41,7 @@ window.PROJECT_PATHS = {"robotics":"robotics-iot","dunebloom":"dune-bloom","xcha
 (function(){var m=location.hash.match(/^#case-([a-z]+)$/);if(m&&PROJECT_PATHS[m[1]])location.replace("/projects/"+PROJECT_PATHS[m[1]]);try{var t=sessionStorage.getItem("kd-theme");if(t)document.documentElement.dataset.theme=t}catch(e){}})();
 </script>
 <script src="/assets/ga4.js" async></script>
+<link rel="stylesheet" href="/assets/motion.css">
 </head>
 <body>
 
@@ -60,7 +61,8 @@ window.PROJECT_PATHS = {"robotics":"robotics-iot","dunebloom":"dune-bloom","xcha
 .mnav a{padding:14px 16px;border-radius:12px;font-weight:800;font-stretch:125%;text-transform:uppercase;font-size:18px}
 .mnav a:hover{background:var(--lime);color:var(--ink)}
 @media(max-width:900px){.mb{display:inline-flex;align-items:center}}
-@media(max-width:420px){.cvl{display:none}.nav .btn,.mb{padding:0 14px}.logo{font-size:19px}}
+@media(max-width:900px){.cvl{display:none}}
+@media(max-width:420px){.nav .btn,.mb{padding:0 14px}.logo{font-size:19px}}
 .stage{position:relative;padding-top:clamp(8px,2vw,24px);min-height:clamp(560px,66vw,880px)}
 .big{position:relative;z-index:1;font-size:clamp(44px,12.4vw,172px)}
 .big span{display:block;width:max-content;transform-origin:left;white-space:nowrap}.big .l2{color:var(--lime)}
@@ -303,5 +305,6 @@ document.getElementById('steps').innerHTML=S.map(([s,t,d,l])=>`<article class="s
 }
 </script>
 <script>document.querySelector(".tg").addEventListener("click",function(){var r=document.documentElement,d=r.dataset.theme||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"),n=d=="dark"?"light":"dark";r.dataset.theme=n;try{localStorage.setItem("kv-theme",n)}catch(e){}})</script>
+<script src="/assets/motion.js" defer></script>
 </body>
 </html>
