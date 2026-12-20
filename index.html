@@ -219,6 +219,8 @@ window.PROJECT_PATHS = {"robotics":"robotics-iot","dunebloom":"dune-bloom","xcha
 .steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
 .st{border-radius:22px;padding:26px;background:var(--card);border:2px solid var(--line);display:flex;flex-direction:column;gap:14px}
 .st:nth-child(2){background:var(--ink);color:#fff;border-color:var(--ink)}.st:nth-child(2) p{color:#c9c9d3}
+:root[data-theme=dark] .st:nth-child(2){background:var(--lime);color:var(--ink);border-color:var(--lime)}:root[data-theme=dark] .st:nth-child(2) p{color:#2c2c20}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .st:nth-child(2){background:var(--lime);color:var(--ink);border-color:var(--lime)}:root:not([data-theme=light]) .st:nth-child(2) p{color:#2c2c20}}
 .st:nth-child(3){background:var(--blue);color:#fff;border-color:var(--blue)}.st:nth-child(3) p{color:#dcdbff}
 .st small{font-weight:700;font-size:13px}
 .st h3{margin:0;font-weight:900;font-stretch:125%;text-transform:uppercase;font-size:clamp(26px,3vw,38px);line-height:1}
