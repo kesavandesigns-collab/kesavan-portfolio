@@ -1,0 +1,100 @@
+/* =====================================================================
+   Case studies v2 — brand blue + lime, Archivo wide, white reading area.
+   Loaded after case.css on every /projects/<name> page.
+   ===================================================================== */
+:root,:root[data-theme="dark"],:root[data-theme="light"]{
+  --blue:#2a22f2;--lime:#d6ff3b;--navy:#141a3d;
+  --bg:#ffffff;--ink:#0d0d12;--muted:#55555f;--line:#e3e3dd;--card:#f5f5f1;
+  --accent:#2a22f2;--on-accent:#ffffff;color-scheme:light;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#ffffff;--ink:#0d0d12;--muted:#55555f;--line:#e3e3dd;--card:#f5f5f1;--accent:#2a22f2;--on-accent:#fff;color-scheme:light}}
+body{background:#fff;color:var(--ink)}
+body::before{background:var(--blue)}
+#themeBtn{display:none}
+
+/* ---- nav on the blue band ---- */
+.nav,.nav.scrolled{--nc:#fff;--pill:rgba(255,255,255,.12);--pill-line:rgba(255,255,255,.28);background:var(--blue);box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none;color:#fff}
+.logo{font-variation-settings:"wdth" 125;font-weight:900;font-size:22px;gap:10px}
+.logo svg{width:24px;height:24px;color:var(--lime)}
+.nav-links a.active,.nav.scrolled .nav-links a.active{background:var(--lime);color:var(--ink)}
+.talk,.nav.scrolled .talk{background:var(--lime);border-color:var(--lime);color:var(--ink)}
+.talk .dl-ic{color:var(--ink)}
+
+/* ---- breadcrumb bar ---- */
+.case-page{isolation:isolate;position:relative}
+.case-page .case-bar{background:var(--blue);border-bottom:1px solid rgba(255,255,255,.16);backdrop-filter:none;-webkit-backdrop-filter:none;color:#fff}
+.case-page .case-bar{box-shadow:0 0 0 100vmax var(--blue);clip-path:inset(0 -100vmax)}
+.crumbs ol,.crumbs [aria-current],.case-bar .crumb{color:rgba(255,255,255,.72)}
+.crumbs a{color:#fff}.crumbs a:hover{color:var(--lime)}
+.close-btn{border-color:rgba(255,255,255,.4);color:#fff}
+.close-btn:hover{background:var(--lime);color:var(--ink);border-color:var(--lime)}
+
+/* ---- hero: full-width blue band ---- */
+.case-hero{position:relative;color:#fff;padding:clamp(36px,6vw,80px) 0 clamp(130px,16vw,230px)}
+.case-hero::before{content:"";position:absolute;z-index:-1;inset:-80px 0 0 0;background:var(--blue);box-shadow:0 0 0 100vmax var(--blue);clip-path:inset(0 -100vmax)}
+.case-hero .eyebrow{color:var(--navy);background:var(--lime);display:inline-block;border-radius:99px;padding:5px 14px;font-weight:700;font-size:13px}
+.case-hero h1{color:#fff;font-variation-settings:"wdth" 125;letter-spacing:-.02em;line-height:.92;font-size:clamp(44px,8.4vw,128px);max-width:14ch}
+.case-hero h1::after{content:".";color:var(--lime)}
+.case-hero .tag{color:#e6e5ff;font-weight:500;max-width:40ch}
+.case-hero .meta{background:var(--lime);color:var(--ink);border:0;border-radius:24px;padding:22px 26px;gap:18px 28px}
+.case-hero .meta dt{color:#3b3d22;font-weight:600}
+.case-hero .meta dd{font-weight:800;font-variation-settings:"wdth" 112}
+
+/* first picture overlaps the band, like white cards on blue */
+.case-hero+.case-shot,.case-hero+.cs-cover,.case-hero+.case-cover,.case-hero+figure{position:relative;z-index:1;margin-top:calc(-1 * clamp(100px,13vw,200px))}
+.case-hero+.cs-cover img,.case-hero+figure img{border:8px solid #fff;border-radius:28px;box-shadow:0 24px 60px rgba(13,13,18,.16)}
+.case-shot{border:8px solid #fff;border-radius:28px;box-shadow:0 24px 60px rgba(13,13,18,.12);overflow:hidden;background:#fff}
+.shot-bar{background:#f2f2ee;color:var(--muted)}
+
+/* ---- reading blocks: big heading left, text right ---- */
+.block{border-top:0;padding:clamp(36px,5vw,72px) 0;grid-template-columns:minmax(0,.9fr) minmax(0,1.6fr)}
+.block h3{font-size:clamp(26px,2.9vw,40px);line-height:1.02;font-weight:900;font-variation-settings:"wdth" 125;text-transform:none;letter-spacing:-.01em;color:var(--ink);padding-top:0}
+.block .lead{color:var(--ink);font-weight:600;max-width:42ch}
+.block .body p:not(.lead){color:var(--muted)}
+
+/* scope accordions as cards, open one in lime */
+.did{display:grid;gap:10px}
+.did li.acc{display:block;border:2px solid var(--line);border-radius:20px;padding:0 20px;background:#fff;transition:background .25s,border-color .25s}
+.did li.acc::before{display:none}
+.did li.acc.open{background:var(--lime);border-color:var(--ink)}
+.did li.acc li{display:list-item;border:0;padding:2px 0}
+.acc-h b{font-variation-settings:"wdth" 112;font-weight:800}
+
+/* key decisions as tiles */
+.probs{gap:12px}
+.probs div{background:#fff;border:2px solid var(--line);border-radius:22px;transition:background .25s,border-color .25s}
+.probs div:first-child{background:var(--lime);border-color:var(--ink)}
+.probs div:first-child p{color:#2c2c20}
+.probs div:hover{border-color:var(--ink)}
+.probs b{font-variation-settings:"wdth" 112;font-weight:800}
+
+.flow-strip li{background:#fff;border:2px solid var(--ink)}
+.flow-strip li::before{background:var(--blue);color:#fff}
+.chips span{border:1.5px solid var(--ink);font-weight:600;background:#fff}
+
+/* pictures */
+.cs-fig img,.cs-cover img{border:0;border-radius:22px;background:var(--card)}
+.cs-fig figcaption{color:var(--muted)}
+.j-step img{border-color:var(--navy)}
+
+/* buttons */
+.btn.solid{background:var(--lime);color:var(--ink);border-color:var(--ink)}
+.btn{border-radius:99px}
+
+/* next case: lime band with arrow box */
+.case-page .next{position:relative;background:var(--lime);color:var(--ink);border:2px solid var(--ink);border-radius:28px;padding-right:clamp(110px,14vw,190px)}
+.next small{opacity:1;font-weight:700}
+.next strong{font-variation-settings:"wdth" 125;letter-spacing:-.02em;font-size:clamp(34px,5.6vw,88px)}
+.case-page .next::after{content:"↗";position:absolute;right:clamp(20px,3vw,40px);top:50%;transform:translateY(-50%);width:clamp(64px,8vw,104px);height:clamp(64px,8vw,104px);border:2px solid var(--ink);border-radius:20px;display:grid;place-items:center;font-size:clamp(28px,3.6vw,48px);font-weight:700;transition:transform .3s}
+.case-page .next:hover::after{transform:translateY(-50%) rotate(45deg)}
+
+/* footer */
+footer{border-top:2px solid var(--ink);background:#fff}
+.foot h4{color:var(--muted)}
+
+@media (max-width:900px){
+  .block{grid-template-columns:minmax(0,1fr);gap:16px}
+  .case-hero .meta{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:560px){.case-page .next{padding-right:24px}.case-page .next::after{display:none}}
+@media (max-width:480px){.case-hero .meta{grid-template-columns:minmax(0,1fr);padding:18px 20px;gap:12px}.case-hero+.cs-cover img,.case-hero+figure img,.case-shot{border-width:5px;border-radius:20px}.block{padding:28px 0}}
