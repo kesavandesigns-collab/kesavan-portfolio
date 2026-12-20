@@ -41,7 +41,6 @@ window.PROJECT_PATHS = {"robotics":"robotics-iot","dunebloom":"dune-bloom","xcha
 (function(){var m=location.hash.match(/^#case-([a-z]+)$/);if(m&&PROJECT_PATHS[m[1]])location.replace("/projects/"+PROJECT_PATHS[m[1]]);try{var t=sessionStorage.getItem("kd-theme");if(t)document.documentElement.dataset.theme=t}catch(e){}})();
 </script>
 <script src="/assets/ga4.js" async></script>
-<link rel="stylesheet" href="/assets/motion.css">
 </head>
 <body>
 
@@ -305,6 +304,5 @@ document.getElementById('steps').innerHTML=S.map(([s,t,d,l])=>`<article class="s
 }
 </script>
 <script>document.querySelector(".tg").addEventListener("click",function(){var r=document.documentElement,d=r.dataset.theme||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"),n=d=="dark"?"light":"dark";r.dataset.theme=n;try{localStorage.setItem("kv-theme",n)}catch(e){}})</script>
-<script src="/assets/motion.js" defer></script>
 </body>
 </html>
