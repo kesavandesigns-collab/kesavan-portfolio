@@ -197,7 +197,7 @@ section{padding:clamp(80px,11vw,160px) 0 0}
 .pw-lead p{color:var(--muted);font-size:clamp(15px,1.15vw,17px);line-height:1.6}
 .pw-lead p b{color:var(--ink);font-weight:600}
 .pw-title{font-size:clamp(48px,6.4vw,112px);line-height:.95;letter-spacing:-.05em;font-weight:900;font-variation-settings:"wdth" 110}
-.pw-rail{display:flex;gap:clamp(12px,1.2vw,18px);overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding:0 clamp(18px,4vw,48px) 4px;scroll-padding-inline:clamp(18px,4vw,48px);cursor:grab;overscroll-behavior-x:contain}
+.pw-rail{display:flex;gap:clamp(12px,1.2vw,18px);overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding:10px clamp(18px,4vw,48px) 6px;scroll-padding-inline:clamp(18px,4vw,48px);cursor:grab;overscroll-behavior-x:contain}
 .pw-rail::-webkit-scrollbar{display:none}
 .pw-rail.drag{cursor:grabbing;scroll-snap-type:none}
 .pw-rail.drag a{pointer-events:none}
@@ -1155,7 +1155,7 @@ if(window.gsap && !reduce){
   });
 
   // work: cards rise in as the rail enters view
-  gsap.from(".pw-card",{y:60,opacity:0,stagger:.06,duration:.9,ease:"power3.out",scrollTrigger:{trigger:"#pwRail",start:"top 85%",once:true}});
+  gsap.from("#pwRail",{y:50,opacity:0,duration:.9,ease:"power3.out",clearProps:"all",scrollTrigger:{trigger:"#pwRail",start:"top 90%",once:true}});
   // measure everything again in page order so effects below the pinned Work section start at the right point
   ScrollTrigger.sort(); ScrollTrigger.refresh();
   addEventListener("load", () => { ScrollTrigger.refresh(); const h = location.hash.slice(1), el = h && document.getElementById(h); if (el) scrollTo({top: Math.max(0, el.getBoundingClientRect().top + scrollY - 80)}); });
