@@ -191,54 +191,49 @@ section{padding:clamp(80px,11vw,160px) 0 0}
 /* ---------- work list ---------- */
 /* ---------- work: split-screen horizontal projects ---------- */
 .pw{padding-top:clamp(64px,8vw,120px)}
-.pw-pin{height:100vh;height:100svh;overflow:hidden;border-block:1px solid var(--line)}
-.pw-track{display:flex;height:100%;width:max-content;will-change:transform}
-.pw-intro,.pw-panel{flex:0 0 auto;height:100%;border-right:1px solid var(--line);padding:calc(env(safe-area-inset-top,0px) + 100px) clamp(24px,3.2vw,56px) clamp(24px,3.5vh,44px);display:flex;flex-direction:column}
-.pw-intro{width:44vw;position:relative}
-.pw-kicker{font-size:14px;color:var(--muted);display:flex;align-items:center;gap:8px;font-variant-numeric:tabular-nums}
-.pw-kicker b{color:var(--ink);font-weight:600}
-.pw-tick{width:2px;height:16px;background:var(--accent)}
-.pw-title{width:max-content;max-width:none;margin-top:clamp(18px,3vh,36px);font-size:clamp(56px,7vw,130px);line-height:.9;letter-spacing:-.05em;font-weight:900;font-variation-settings:"wdth" 110}
-.pw-sub{margin-top:clamp(28px,4vh,44px);color:var(--muted);max-width:30ch;font-size:clamp(16px,1.3vw,19px)}
-.pw-scroll{margin-top:auto;align-self:flex-end;display:inline-flex;align-items:center;gap:10px;font-size:14px;font-weight:500;color:var(--muted)}
-.pw-scroll svg{width:16px;height:16px;animation:pwNudge 1.6s ease-in-out infinite}
-@keyframes pwNudge{50%{transform:translateX(6px)}}
-.pw-panel{width:58vw;gap:clamp(14px,2.2vh,26px)}
-.pw-top{display:flex;justify-content:space-between;font-size:14px;color:var(--muted);font-variant-numeric:tabular-nums}
-.pw-top b{color:var(--ink);font-weight:600}
-.pw-media{position:relative;flex:1;min-height:0;border-radius:clamp(10px,1vw,16px);overflow:hidden;border:1px solid var(--line);background:var(--card)}
-.pw-media::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background-image:radial-gradient(color-mix(in srgb,var(--ink) 22%,transparent) 1px,transparent 1.3px);background-size:14px 14px;opacity:.35;mix-blend-mode:multiply;transition:opacity .6s}
-.pw-panel:hover .pw-media::before{opacity:0}
-.pw-par{position:absolute;inset:0 -6%}
-.pw-par img.pw-banner{object-fit:contain;object-position:center;-webkit-mask:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent),linear-gradient(transparent,#000 8%,#000 92%,transparent);-webkit-mask-composite:source-in;mask:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent),linear-gradient(transparent,#000 8%,#000 92%,transparent);mask-composite:intersect}
-.pw-bg{position:absolute;inset:-40px;background-size:cover;background-position:center;filter:blur(40px) saturate(1.05);transform:scale(1.1)}
-.pw-media:has(.pw-banner) .pw-par{inset:0 -3%}
-.pw-media:has(.pw-banner)::before{display:none}
-.pw-par img{width:100%;height:100%;object-fit:cover;object-position:top center;transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
-.pw-panel:hover .pw-par img{transform:scale(1.04)}
-.pw-bottom{display:grid;grid-template-columns:1fr 1fr;gap:clamp(18px,3vw,48px);align-items:start}
-.pw-bottom h3{font-size:clamp(32px,3.4vw,60px);line-height:.95;letter-spacing:-.045em;font-weight:900;font-variation-settings:"wdth" 110}
-.pw-bottom p{color:var(--muted);font-size:clamp(15px,1.1vw,17px);line-height:1.6}
-.pw-tags{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 18px}
-.pw-tags span{border:1px solid var(--line);padding:4px 12px;font-size:13px;border-radius:999px}
-.pw-acts{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
-.pw-btn{display:inline-flex;align-items:center;height:48px;padding:0 24px;background:var(--accent);color:var(--on-accent);font-size:15px;font-weight:600;border-radius:999px;overflow:hidden}
-.pw-btn .roll{display:block;height:1.5em;overflow:hidden;line-height:1.5}
-.pw-btn .roll span{display:block;transition:transform .45s cubic-bezier(.7,0,.2,1)}
-.pw-btn:hover .roll span{transform:translateY(-100%)}
-.pw-link{font-size:15px;font-weight:600;border-bottom:1px solid currentColor;padding:4px 0}
-.pw-link:hover{color:var(--accent)}
-.pw-more .pw-media{background:var(--accent);color:var(--on-accent);border-color:var(--accent);display:grid;place-items:center;text-align:center}
-.pw-more .pw-media::before{display:none}
-.pw-more .big-plus{width:clamp(80px,8vw,130px);aspect-ratio:1;border-radius:50%;border:1.5px solid currentColor;display:grid;place-items:center;font-size:clamp(40px,4vw,64px);font-weight:300;margin:0 auto 18px;transition:transform .6s cubic-bezier(.7,0,.2,1)}
+.pw-head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:clamp(24px,4vw,64px);align-items:end;margin-bottom:clamp(36px,5vw,64px)}
+.pw-lead{display:flex;flex-direction:column;gap:20px;max-width:36ch}
+.pw-star{width:44px;height:44px;border-radius:50%;background:var(--ink);color:var(--bg);display:grid;place-items:center;font-size:22px;font-weight:700;line-height:1}
+.pw-lead p{color:var(--muted);font-size:clamp(15px,1.15vw,17px);line-height:1.6}
+.pw-lead p b{color:var(--ink);font-weight:600}
+.pw-title{font-size:clamp(48px,6.4vw,112px);line-height:.95;letter-spacing:-.05em;font-weight:900;font-variation-settings:"wdth" 110}
+.pw-rail{display:flex;gap:clamp(12px,1.2vw,18px);overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding:0 clamp(18px,4vw,48px) 4px;scroll-padding-inline:clamp(18px,4vw,48px);cursor:grab;overscroll-behavior-x:contain}
+.pw-rail::-webkit-scrollbar{display:none}
+.pw-rail.drag{cursor:grabbing;scroll-snap-type:none}
+.pw-rail.drag a{pointer-events:none}
+.pw-card{--c:#E3E3DA;position:relative;flex:0 0 clamp(290px,30vw,460px);aspect-ratio:1.4;border-radius:clamp(22px,2vw,32px);background:var(--c);color:#151515;scroll-snap-align:start;overflow:hidden;display:block;transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+.pw-card:hover{transform:translateY(-6px)}
+.pw-card .pw-go{position:absolute;top:clamp(16px,1.6vw,24px);left:clamp(16px,1.6vw,24px);z-index:2;width:clamp(34px,2.6vw,42px);aspect-ratio:1;border-radius:50%;background:#fff;display:grid;place-items:center;transition:transform .45s cubic-bezier(.7,0,.2,1)}
+.pw-card .pw-go svg{width:42%;height:42%}
+.pw-card:hover .pw-go{transform:rotate(45deg)}
+.pw-card .pw-ph{position:absolute;top:clamp(14px,1.6vw,22px);right:clamp(14px,1.6vw,22px);width:50%;height:68%;background:#F7F5F1;border-radius:clamp(14px,1.4vw,22px);overflow:hidden;clip-path:polygon(0 0,100% 0,100% 100%,0 80%);transition:clip-path .6s cubic-bezier(.2,.7,.2,1)}
+.pw-card:nth-child(even) .pw-ph{top:auto;bottom:clamp(14px,1.6vw,22px);clip-path:polygon(0 18%,100% 0,100% 100%,0 100%)}
+.pw-card:hover .pw-ph{clip-path:polygon(0 0,100% 0,100% 100%,0 100%)}
+.pw-ph img{width:100%;height:100%;object-fit:contain;padding:8%;mix-blend-mode:multiply;transition:transform 1s cubic-bezier(.2,.7,.2,1)}
+.pw-ph.cover img{object-fit:cover;padding:0;mix-blend-mode:normal;object-position:center 30%}
+.pw-card:hover .pw-ph img{transform:scale(1.05)}
+.pw-txt{position:absolute;left:clamp(16px,1.6vw,24px);bottom:clamp(16px,1.6vw,24px);right:54%;display:flex;flex-direction:column;align-items:flex-start;gap:6px}
+.pw-card:nth-child(even) .pw-txt{bottom:auto;top:clamp(16px,1.6vw,24px)}
+.pw-card:nth-child(even) .pw-go{top:auto;bottom:clamp(16px,1.6vw,24px)}
+.pw-pill{border:1px solid #151515;border-radius:999px;padding:1px 9px;font-size:12px;font-weight:500;white-space:nowrap}
+.pw-txt h3{font-size:clamp(20px,1.75vw,28px);line-height:1.08;letter-spacing:-.02em;font-weight:600;margin-top:4px}
+.pw-txt span.pw-yr{font-size:clamp(13px,.95vw,15px);opacity:.8;line-height:1.35}
+.pw-card.pw-more{--c:var(--ink);color:var(--bg);display:grid;place-items:center;text-align:center}
+.pw-more .big-plus{width:clamp(70px,6vw,100px);aspect-ratio:1;border-radius:50%;border:1.5px solid currentColor;display:grid;place-items:center;font-size:clamp(34px,3vw,50px);font-weight:300;margin:0 auto 14px;transition:transform .6s cubic-bezier(.7,0,.2,1)}
 .pw-more:hover .big-plus{transform:rotate(90deg)}
-.pw-more .pw-media b{font-size:clamp(28px,3vw,48px);letter-spacing:-.02em}
-@media (min-width:901px) and (max-width:1279px){.pw-intro{width:52vw}.pw-panel{width:76vw}}
+.pw-more b{font-size:clamp(22px,2vw,32px);letter-spacing:-.02em;display:block}
+.pw-more small{display:block;opacity:.7;margin-top:6px;font-size:14px}
+.pw-bar{position:relative;height:6px;border-radius:99px;background:color-mix(in srgb,var(--ink) 8%,transparent);margin:clamp(26px,3vw,40px) clamp(18px,4vw,48px) 0;overflow:hidden;cursor:pointer}
+.pw-bar i{position:absolute;top:0;bottom:0;left:0;width:22%;border-radius:99px;background:var(--ink);transition:width .2s}
+.pw-nav{display:flex;gap:10px}
+.pw-nav button{width:48px;height:48px;border-radius:50%;border:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer;display:grid;place-items:center;transition:background .3s,color .3s}
+.pw-nav button:hover{background:var(--ink);color:var(--bg)}
+.pw-nav svg{width:16px;height:16px}
+.pw-ttl{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap}
 @media (max-width:900px){
   .step{position:relative;top:auto!important}
-  .pw-pin{height:auto;border:0}.pw-track{flex-direction:column;width:auto}
-  .pw-intro,.pw-panel{width:100%;height:auto;border-right:0;border-bottom:1px solid var(--line);padding:32px clamp(18px,4vw,48px)}
-  .pw-scroll{display:none}.pw-media{flex:none;aspect-ratio:4/3}.pw-bottom{grid-template-columns:1fr}
+  .pw-head{grid-template-columns:1fr}.pw-nav{display:none}
+  .pw-card{flex-basis:82vw;aspect-ratio:1.15}.pw-txt{right:18px}.pw-card .pw-ph{width:56%;height:56%}.pw-txt{max-width:44%}
 }
 
 /* ---------- work list (legacy) ---------- */
@@ -556,16 +551,18 @@ window.PROJECT_PATHS = {"robotics":"robotics-iot","dunebloom":"dune-bloom","xcha
 
   <!-- WORK -->
   <section id="work" class="pw">
-    <div class="pw-pin" id="pwPin">
-      <div class="pw-track" id="pwTrack">
-        <div class="pw-intro">
-          <p class="pw-kicker"><span class="pw-tick"></span>[ <b id="pwNow">01</b> / <span id="pwAll">03</span> ] &middot; Work</p>
-          <h2 class="pw-title">Selected<br>projects.</h2>
-          <p class="pw-sub">Recent launches, from first sketch to live site.</p>
-          <span class="pw-scroll">Scroll <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h12M9 3l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-        </div>
+    <div class="wrap pw-head">
+      <div class="pw-lead">
+        <span class="pw-star" aria-hidden="true">*</span>
+        <p><b>Recent launches, from first sketch to live site.</b> Shopify stores, fintech and real-estate websites, POS tills, attendance apps and robotics &amp; IoT dashboards.</p>
+      </div>
+      <div class="pw-ttl">
+        <h2 class="pw-title">Selected<br>projects</h2>
+        <div class="pw-nav"><button type="button" id="pwPrev" aria-label="Previous projects"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M14 8H2M7 3 2 8l5 5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button type="button" id="pwNext" aria-label="Next projects"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h12M9 3l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
       </div>
     </div>
+    <div class="pw-rail" id="pwRail" role="list" aria-label="Selected projects"></div>
+    <div class="pw-bar" id="pwBar" aria-hidden="true"><i></i></div>
   </section>
 
   <!-- EXPERIENCE -->
@@ -759,7 +756,6 @@ const work = [
   ["Fusion My Business","https://fusionmybusiness.com/","fusionmybusiness.com","A POS and EPOS till for UK takeaways, restaurants and shops. At Fusion Innovative I designed settings dashboards, colour and item-image customisation, and a full till redesign from login to payment.","--t3",false],
   ["Kitlab IoT","","","A web dashboard for an IoT student kit: live sensors, RFID attendance, an interactive pin map and guided coding labs for one ESP32 board. A product concept I designed end to end in a dark UI.","--t5",false],
   ["MPE Architecture","","","A website for a Madurai architecture and real-estate studio: an architecture-first home page, property listing with filters, a township project page with TNRERA details, and enquiries.","--t4",false],
-  ["SmartFoodSafe","","","A supplier query and compliance workspace for QA and food-safety teams. I mapped the overall process as a user flow, built the visual system and designed the UI screens.","--t3",false]
 ];
 const pwMeta = [
   ["dunebloom","Shopify · E-commerce · 2025–26",["Shopify","Liquid","JavaScript"]],
@@ -768,33 +764,46 @@ const pwMeta = [
   ["infotech","Mobile app · HR tech · 2025",["Figma","iOS & Android","Tablet kiosk"],"it_cover"],
   ["fusionmybusiness","POS · EPOS · Tablet till · UK · 2023–24",["Figma","Tablet UI","Design system"],"fmb_cover"],
   ["kitlab","Product concept · IoT · Web dashboard · 2026",["Figma","Dashboard UI","Dark UI"],"iot_cover"],
-  ["mpe","Website · Architecture & real estate · Madurai · 2026",["Figma","Web design","Interaction spec"],"mpe_cover"],
-  ["smartfoodsafe","Product design · Food-safety SaaS",["Figma","User flow","Design system"],"sf_dash"]
+  ["mpe","Website · Architecture & real estate · Madurai · 2026",["Figma","Web design","Interaction spec"],"mpe_cover"]
 ];
 const pwTotal = work.length;
-/* fit "Selected projects" to the left panel width, whichever font loaded */
-const pwFit = () => { const t = document.querySelector(".pw-title"); if (!t) return; t.style.fontSize = ""; const box = t.parentElement.clientWidth - parseFloat(getComputedStyle(t.parentElement).paddingLeft) * 2; const w = t.scrollWidth; if (w > box) t.style.fontSize = (parseFloat(getComputedStyle(t).fontSize) * box / w * .98) + "px"; };
-pwFit(); addEventListener("resize", pwFit); if (document.fonts) document.fonts.ready.then(pwFit);
-document.getElementById("pwAll").textContent = String(pwTotal).padStart(2,"0");
-document.getElementById("pwTrack").insertAdjacentHTML("beforeend", work.map((w,i)=>{ const [slug,cat,tags]=pwMeta[i]; return `
-  <article class="pw-panel">
-    <div class="pw-top"><span><b>0${i+1}</b> / 0${pwTotal}</span><span>${cat}</span></div>
-    <a class="pw-media" href="/projects/${PROJECT_PATHS[slug]}" aria-label="Open the ${w[0]} case study">${BANNERS[w[0]]?`<span data-banner="${w[0]}" class="pw-bg" style="background-image:url(${BANNERS[w[0]]})" aria-hidden="true"></span>`:""}<div class="pw-par"><img data-banner="${w[0]}" src="${BANNERS[w[0]]||(SHOTS[w[0]]||CIMG[pwMeta[i][3]]).src}" ${BANNERS[w[0]]?'class="pw-banner"':""} alt="${w[0]} ${BANNERS[w[0]]?"project banner":"website home page"}" width="1800" height="1196" loading="lazy"></div></a>
-    <div class="pw-bottom"><h3>${w[0]}</h3><div><p>${w[3]}</p><div class="pw-tags">${tags.map(t=>`<span>${t}</span>`).join("")}</div>
-      <div class="pw-acts"><a class="pw-btn" href="/projects/${PROJECT_PATHS[slug]}"><span class="roll"><span>View details</span><span aria-hidden="true">View details</span></span></a>${w[1]?`<a class="pw-link" href="${w[1]}" target="_blank" rel="noopener">Visit site ↗</a>`:""}</div></div></div>
-  </article>`; }).join("") + `
-  <article class="pw-panel pw-more">
-    <div class="pw-top"><span>Archive</span><span>2017 – now</span></div>
-    <a class="pw-media" href="https://www.behance.net/kesavandesigns" target="_blank" rel="noopener"><div><span class="big-plus" aria-hidden="true">+</span><b>Show more work</b></div></a>
-    <div class="pw-bottom"><h3>More projects</h3><div><p>Websites, apps and brand work from 8+ years of design, collected on Behance.</p><div class="pw-acts" style="margin-top:18px"><a class="pw-btn" href="https://www.behance.net/kesavandesigns" target="_blank" rel="noopener"><span class="roll"><span>View on Behance</span><span aria-hidden="true">View on Behance</span></span></a></div></div></div>
-  </article>`);
-/* banners follow the theme: light = ink banners, dark = soft tint banners */
-function pwBanners(){const th=document.documentElement.getAttribute("data-theme");const dark=th?th==="dark":matchMedia("(prefers-color-scheme:dark)").matches;const set=dark?BANNERS:BANNERS_LIGHT;document.querySelectorAll("[data-banner]").forEach(el=>{const s=set[el.dataset.banner];if(!s)return;if(el.tagName==="IMG"){if(el.getAttribute("src")!==s)el.src=s;}else el.style.backgroundImage="url("+s+")";});}
-pwBanners();new MutationObserver(pwBanners).observe(document.documentElement,{attributes:true,attributeFilter:["data-theme"]});matchMedia("(prefers-color-scheme:dark)").addEventListener("change",pwBanners);
+/* selected projects: colour cards (image, tag, title, line) in a draggable rail */
+const PW_CARDS = {
+  dunebloom:{img:"dunebloom.webp",c:"#F4C7D1",pill:"Shopify",line:"E-commerce store · UAE",cover:true},
+  xchangepe:{img:"xchangepe.webp",c:"#BCD0F7",pill:"Fintech",line:"Cross-border payments website"},
+  robotics:{img:"robotics.webp",c:"#D9D5FF",pill:"Concept",line:"Service robots &amp; IoT platform"},
+  infotech:{img:"infotech.webp",c:"#C6F19A",pill:"Mobile app",line:"AI face-recognition attendance"},
+  fusionmybusiness:{img:"fusion.webp",c:"#FF9F66",pill:"POS · EPOS",line:"Tablet till for UK takeaways"},
+  kitlab:{img:"kitlab.webp",c:"#F3E37C",pill:"IoT",line:"Student kit web dashboard"},
+  mpe:{img:"mpe.webp",c:"#9FD8E6",pill:"Real estate",line:"Architecture website · Madurai"}
+};
+const pwRail = document.getElementById("pwRail");
+pwRail.innerHTML = work.map((w,i)=>{ const slug=pwMeta[i][0], k=PW_CARDS[slug]; return `
+  <a class="pw-card" role="listitem" style="--c:${k.c}" href="/projects/${PROJECT_PATHS[slug]}" aria-label="Open the ${w[0]} case study">
+    <span class="pw-go" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M4 12 12 4M5.5 4H12v6.5" fill="none" stroke="#151515" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+    <span class="pw-ph${k.cover?" cover":""}"><img src="/assets/work/${k.img}" alt="" loading="lazy" draggable="false"></span>
+    <span class="pw-txt"><span class="pw-pill">${k.pill}</span><h3>${w[0]}</h3><span class="pw-yr">${k.line}</span></span>
+  </a>`; }).join("") + `
+  <a class="pw-card pw-more" role="listitem" href="https://www.behance.net/kesavandesigns" target="_blank" rel="noopener"><span><span class="big-plus" aria-hidden="true">+</span><b>More work</b><small>Websites, apps &amp; brand work on Behance ↗</small></span></a>`;
+(() => {
+  const bar = document.querySelector("#pwBar i"), barBox = document.getElementById("pwBar");
+  const upd = () => { const max = pwRail.scrollWidth - pwRail.clientWidth; const vis = pwRail.clientWidth / pwRail.scrollWidth; const w = Math.max(.12, vis) * 100; bar.style.width = w + "%"; bar.style.left = (max > 0 ? pwRail.scrollLeft / max : 0) * (100 - w) + "%"; };
+  pwRail.addEventListener("scroll", upd, {passive:true}); addEventListener("resize", upd); upd();
+  const step = () => pwRail.querySelector(".pw-card").offsetWidth + 16;
+  document.getElementById("pwNext").onclick = () => pwRail.scrollBy({left: step(), behavior:"smooth"});
+  document.getElementById("pwPrev").onclick = () => pwRail.scrollBy({left: -step(), behavior:"smooth"});
+  barBox.addEventListener("click", e => { const r = barBox.getBoundingClientRect(); pwRail.scrollTo({left: (e.clientX - r.left) / r.width * (pwRail.scrollWidth - pwRail.clientWidth), behavior:"smooth"}); });
+  /* drag to scroll with a mouse; vertical wheel stays page scroll */
+  let down = false, sx = 0, sl = 0, moved = 0;
+  pwRail.addEventListener("pointerdown", e => { if (e.pointerType !== "mouse") return; down = true; moved = 0; sx = e.clientX; sl = pwRail.scrollLeft; });
+  addEventListener("pointermove", e => { if (!down) return; const dx = e.clientX - sx; moved = Math.max(moved, Math.abs(dx)); if (moved > 5) pwRail.classList.add("drag"); pwRail.scrollLeft = sl - dx; });
+  addEventListener("pointerup", () => { if (!down) return; down = false; setTimeout(() => pwRail.classList.remove("drag"), 0); });
+  pwRail.addEventListener("click", e => { if (moved > 5) { e.preventDefault(); moved = 0; } }, true);
+})();
 
 
 /* --- hero stack + CTA pills --- */
-const stackTiles = [["Dune Bloom","--t2",true],["Xchangepe","--t1"],["SmartFoodSafe","--t3"],["Design systems","--t4",true],["Shopify","--t5"]];
+const stackTiles = [["Dune Bloom","--t2",true],["Xchangepe","--t1"],["Robotics & IoT","--t3"],["Design systems","--t4",true],["Shopify","--t5"]];
 const stack = document.getElementById("stack");
 stack.innerHTML = stackTiles.map(t=>tile(t[0],t[1],t[2])).join("");
 const cards = [...stack.children];
@@ -1145,18 +1154,11 @@ if(window.gsap && !reduce){
     gsap.from(r,{xPercent:i%2?14:-14,ease:"none",scrollTrigger:{trigger:r,start:"top bottom",end:"top 50%",scrub:true}});
   });
 
-  // work: pin the section and slide projects in from the right as you scroll down
-  gsap.matchMedia().add("(min-width: 901px)", () => {
-    const pin = document.getElementById("pwPin"), track = document.getElementById("pwTrack"), now = document.getElementById("pwNow");
-    const dist = () => Math.max(0, track.scrollWidth - innerWidth);
-    const tw = gsap.to(track, {x: () => -dist(), ease: "none", scrollTrigger: {trigger: pin, start: "top top", end: () => "+=" + dist(), pin: true, scrub: 1, invalidateOnRefresh: true, refreshPriority: 1, anticipatePin: 1,
-      onUpdate: st => { now.textContent = String(Math.min(pwTotal, Math.floor(st.progress * (pwTotal + .6)) + 1)).padStart(2, "0"); }}});
-    gsap.utils.toArray(".pw-par").forEach(el => gsap.fromTo(el, {xPercent: 5}, {xPercent: -5, ease: "none", scrollTrigger: {trigger: el.closest(".pw-panel"), containerAnimation: tw, start: "left right", end: "right left", scrub: true}}));
-    gsap.utils.toArray(".pw-panel .pw-bottom").forEach(el => gsap.from(el.children, {y: 40, opacity: 0, stagger: .08, ease: "power2.out", scrollTrigger: {trigger: el.closest(".pw-panel"), containerAnimation: tw, start: "left 85%", end: "left 45%", scrub: true}}));
-  });
+  // work: cards rise in as the rail enters view
+  gsap.from(".pw-card",{y:60,opacity:0,stagger:.06,duration:.9,ease:"power3.out",scrollTrigger:{trigger:"#pwRail",start:"top 85%",once:true}});
   // measure everything again in page order so effects below the pinned Work section start at the right point
   ScrollTrigger.sort(); ScrollTrigger.refresh();
-  addEventListener("load", () => { ScrollTrigger.refresh(); const h = location.hash.slice(1), el = h && document.getElementById(h); if (el) scrollTo({top: Math.max(0, el.getBoundingClientRect().top + scrollY - (h === "work" ? -parseFloat(getComputedStyle(el).paddingTop) : 80))}); });
+  addEventListener("load", () => { ScrollTrigger.refresh(); const h = location.hash.slice(1), el = h && document.getElementById(h); if (el) scrollTo({top: Math.max(0, el.getBoundingClientRect().top + scrollY - 80)}); });
   if (document.fonts) document.fonts.ready.then(() => ScrollTrigger.refresh());
 
   // cursor-follow preview on the work list
